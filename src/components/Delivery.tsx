@@ -86,8 +86,7 @@ export function Delivery({
       save(await offlineCopy(file));
       say('HTML nüsxəsi hazırdır. Onu brauzerdə aça bilərsən.');
     } catch {
-      save(file);
-      say('JSON faylını saxla. Saytda “Mənə gələn muzeyi aç” düyməsi ilə açılır.');
+      say('Ehtiyat nüsxə hazırlanmadı. Bir az sonra yenidən yoxla.');
     } finally {
       saveBusy(false);
     }

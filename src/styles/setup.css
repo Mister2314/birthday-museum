@@ -222,10 +222,6 @@
   font-size: 12px;
   max-width: 34ch;
 }
-.setup .received {
-  color: #ffe5ad;
-  margin: 7px auto;
-}
 .setup textarea {
   margin-bottom: 18px;
 }
@@ -396,8 +392,5 @@
   }
   .setup form .hint {
     font-size: 13px;
-  }
-  .setup .received {
-    margin: 0 auto;
   }
 }

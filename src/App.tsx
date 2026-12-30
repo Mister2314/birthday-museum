@@ -69,8 +69,7 @@ export default function App({ gift }: { gift?: { music?: File } }) {
       <Welcome
         start={(file) => {
           setMusic(file);
-          if (visiting) invite(true);
-          else setGuest(true);
+          setGuest(true);
         }}
       />
     );

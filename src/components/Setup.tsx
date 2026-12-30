@@ -1,5 +1,5 @@
 import { Voice } from './Voice';
-import { readGift, maxMusic } from '../gift';
+import { maxMusic } from '../gift';
 import { useState } from 'react';
 import { album, persist, resetAlbum, resizePhoto, wishes, setWishes } from '../config/wishes';
 import '../styles/setup.css';
@@ -28,7 +28,6 @@ export function Crest() {
 
 export function Welcome({ start }: { start: (file?: File) => void }) {
   const [error, report] = useState('');
-  const [opening, open] = useState(false);
   const [name, setName] = useState(album.name);
   const [song, setSong] = useState<File>();
   return (
@@ -84,7 +83,7 @@ export function Welcome({ start }: { start: (file?: File) => void }) {
           Birlikdə dinlədiyiniz bir mahnını seçə bilərsən. Dostun bileti cıranda musiqi
           avtomatik başlayacaq və muzeydən son məktuba qədər fonda səslənəcək.
         </p>
-        <button disabled={!name.trim() || opening}>
+        <button disabled={!name.trim()}>
           {album.name && name.trim() === album.name ? 'Davam et' : 'Bileti hazırla'}
         </button>
         {album.name && (
@@ -101,28 +100,6 @@ export function Welcome({ start }: { start: (file?: File) => void }) {
             Yadda saxlananları sil
           </button>
         )}
-        <label className="file-row received">
-          {opening ? 'Hədiyyə açılır…' : 'Mənə gələn muzeyi aç'}
-          <input
-            disabled={opening}
-            type="file"
-            accept=".json,.html,application/json,text/html"
-            onChange={async (e) => {
-              const file = e.target.files?.[0];
-              if (!file) return;
-              e.target.value = '';
-              open(true);
-              report('');
-              try {
-                const gift = await readGift(file);
-                start(gift.music);
-              } catch {
-                report('Bu fayl açılmadı. Muzeydən göndərilən HTML və ya JSON faylını seç.');
-                open(false);
-              }
-            }}
-          />
-        </label>
         {error && <p role="alert">{error}</p>}
         <p className="privacy">Sonda hazır muzeyin linkini dostuna göndərə biləcəksən.</p>
       </form>

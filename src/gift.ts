@@ -54,7 +54,7 @@ export async function offlineCopy(data: File) {
       '<style id="museum-style">',
       runtime.css.replace(/<\/style/gi, '<\\/style'),
       '</style></head>',
-      '<body><div id="root"><p>Hədiyyəni brauzerdə aç. Alınmasa, Xatirə muzeyində “Mənə gələn muzeyi aç” seç.</p></div>',
+      '<body><div id="root"><p>Hədiyyəni brauzerdə aç.</p></div>',
       marker,
       payload,
       endTag,
@@ -89,9 +89,7 @@ function decode(value: unknown, max: number) {
 
 // Read only the data block. Never insert imported markup into the page.
 export function unpack(raw: string) {
-  const pos = raw.indexOf(marker);
-  const start = pos + marker.length;
-  const data = JSON.parse(pos < 0 ? raw : raw.slice(start, raw.indexOf(endTag, start)));
+  const data = JSON.parse(raw);
   if (
     data?.format !== 'museum-1' ||
     !Array.isArray(data.photos) ||
@@ -117,11 +115,6 @@ export function unpack(raw: string) {
     files,
   );
   return { music };
-}
-
-export async function readGift(file: File) {
-  if (file.size > 32 * MB) throw Error();
-  return unpack(await file.text());
 }
 
 export function save(file: File) {
