@@ -1,0 +1,1153 @@
+.museum-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  background-color: var(--color-backdrop);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+  opacity: 1;
+}
+
+.museum-canvas-host {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+.museum-hud-top {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Flat warm translucent pill — ZERO backdrop-filter blur over live WebGL */
+.museum-hud-btn {
+  appearance: none;
+  pointer-events: auto;
+  background-color: rgba(46, 39, 35, 0.84);
+  color: rgba(236, 229, 216, 0.88);
+  border: 1px solid rgba(236, 229, 216, 0.18);
+  border-radius: 6px;
+  padding: 9px 14px;
+  min-height: 44px;
+  font-family: var(--font-sans);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 100ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.museum-hud-btn:hover {
+  background-color: rgba(53, 45, 40, 0.94);
+  border-color: rgba(236, 229, 216, 0.32);
+  color: var(--color-inner-mat);
+}
+
+.museum-hud-btn:active {
+  transform: scale(0.97);
+}
+
+.museum-hud-btn:focus-visible {
+  outline: 2px solid var(--color-antique-brass);
+  outline-offset: 2px;
+}
+
+/* Bottom-center virtual thumb joystick (ergonomic for both thumbs on phones) */
+.museum-joystick-zone {
+  position: absolute;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.museum-joystick-base {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  border-radius: 999px;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(46, 39, 35, 0.56);
+  border: 1px solid rgba(236, 229, 216, 0.22);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+}
+
+.museum-joystick-base.is-dragging {
+  cursor: grabbing;
+  border-color: rgba(184, 150, 90, 0.55);
+}
+
+.museum-joystick-crosshair {
+  position: absolute;
+  inset: 20px;
+  border-radius: 999px;
+  border: 1px dashed rgba(236, 229, 216, 0.14);
+  pointer-events: none;
+}
+
+.museum-joystick-knob {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background-color: rgba(236, 229, 216, 0.24);
+  border: 1px solid rgba(236, 229, 216, 0.52);
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0px, 0px, 0px);
+  transition:
+    transform 340ms cubic-bezier(0.19, 1.5, 0.35, 1),
+    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.museum-joystick-base.is-dragging .museum-joystick-knob {
+  transition: none;
+  background-color: rgba(245, 216, 168, 0.34);
+  border-color: rgba(245, 216, 168, 0.72);
+}
+
+.museum-context-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-backdrop);
+  color: var(--color-inner-mat);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  z-index: 3;
+}
+
+.museum-dev-perf {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  padding: 5px 8px;
+  border-radius: 4px;
+  background-color: rgba(30, 27, 22, 0.72);
+  border: 1px solid rgba(236, 229, 216, 0.14);
+  color: rgba(236, 229, 216, 0.78);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+.museum-progress-badge {
+  position: absolute;
+  top: calc(max(16px, env(safe-area-inset-top)) + 5px);
+  right: max(16px, env(safe-area-inset-right));
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: rgba(46, 39, 35, 0.84);
+  border: 1px solid rgba(236, 229, 216, 0.22);
+  color: rgba(244, 237, 225, 0.9);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  z-index: 2;
+  transition:
+    background-color 280ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 280ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 280ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.museum-progress-badge.is-complete {
+  background-color: rgba(238, 208, 112, 0.22);
+  border-color: rgba(238, 208, 112, 0.72);
+  color: var(--color-ticket);
+}
+
+.museum-dev-reset-btn {
+  position: absolute;
+  top: calc(max(16px, env(safe-area-inset-top)) + 46px);
+  left: max(16px, env(safe-area-inset-left));
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 0.8125rem;
+  opacity: 0.78;
+  z-index: 2;
+}
+
+.museum-proximity-pill.is-locked {
+  cursor: default;
+  background-color: rgba(46, 39, 35, 0.88);
+  border-color: rgba(236, 229, 216, 0.2);
+  color: rgba(236, 229, 216, 0.86);
+}
+
+.museum-proximity-pill.is-locked .museum-proximity-title {
+  color: rgba(244, 237, 225, 0.9);
+  font-weight: 500;
+}
+
+.museum-proximity-muted {
+  color: rgba(236, 229, 216, 0.68);
+  font-size: 0.75rem;
+}
+
+.museum-proximity-pill.is-portal-ready {
+  background-color: rgba(255, 238, 196, 0.96);
+  border-color: rgba(201, 162, 88, 0.9);
+  box-shadow: 0 8px 26px rgba(238, 208, 112, 0.36);
+}
+
+.museum-loader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  background-color: var(--color-backdrop);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  z-index: 4;
+  opacity: 1;
+  transition: opacity 450ms ease-out;
+}
+
+.museum-loader-top {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+}
+
+.museum-loader-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(280px, 100%);
+  text-align: center;
+}
+
+.museum-loader-edition {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: rgba(238, 208, 112, 0.88);
+}
+
+.museum-loader-stage {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.84375rem;
+  letter-spacing: 0.02em;
+  color: rgba(236, 229, 216, 0.82);
+}
+
+.museum-loader-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.museum-loader-btn-primary {
+  border-color: rgba(238, 208, 112, 0.55);
+  color: var(--color-ticket);
+}
+
+/* Non-blocking proximity action pill positioned cleanly above the joystick */
+.museum-proximity-wrap {
+  position: absolute;
+  bottom: calc(max(22px, env(safe-area-inset-bottom)) + 120px);
+  left: 50%;
+  transform: translate3d(-50%, 14px, 0) scale(0.94);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition:
+    opacity 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 370ms cubic-bezier(0.19, 1.36, 0.32, 1);
+}
+
+.museum-proximity-wrap.is-visible {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+}
+
+.museum-proximity-pill {
+  appearance: none;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 15px;
+  min-height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 88, 0.65);
+  background-color: rgba(244, 237, 225, 0.96);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 6px 20px rgba(30, 27, 22, 0.28);
+  white-space: nowrap;
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.museum-proximity-pill:active {
+  transform: scale(0.96);
+}
+
+.museum-proximity-pill:focus-visible {
+  outline: 2px solid var(--color-ticket);
+  outline-offset: 2px;
+}
+
+.museum-proximity-title {
+  color: #352921;
+  font-weight: 600;
+}
+
+.museum-proximity-action {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: #3a2e27;
+  color: var(--color-inner-mat);
+  font-size: 0.71875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* Lightweight Exhibit Viewer Modal — solid warm dark ground, ZERO blur */
+.exhibit-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  background-color: rgba(46, 39, 35, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(18px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  z-index: 5;
+  animation: exhibit-fade-in 340ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes exhibit-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.exhibit-modal-card {
+  width: min(440px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 10px;
+  background-color: #3b312b;
+  border: 1px solid rgba(201, 162, 88, 0.38);
+  color: var(--color-inner-mat);
+  box-shadow: 0 18px 44px rgba(30, 27, 22, 0.45);
+  overflow-y: auto;
+  animation: exhibit-card-in 520ms cubic-bezier(0.17, 0.91, 0.31, 1.14) both;
+}
+
+@keyframes exhibit-card-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translate3d(var(--origin, 0px), 26px, 0)
+      rotateY(var(--twist, 0deg)) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translate3d(0, 0, 0) rotateY(0) scale(1);
+  }
+}
+
+.exhibit-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.exhibit-modal-close {
+  min-height: 34px;
+  padding: 6px 12px;
+}
+
+.exhibit-modal-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-inner-mat);
+  border: 2px solid rgba(201, 162, 88, 0.55);
+  border-radius: 4px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.exhibit-modal-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.exhibit-modal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 2px;
+}
+
+/* Interactive warm antique dust canvas overlay strictly over portrait container */
+.exhibit-dust-layer {
+  position: absolute;
+  inset: 10px;
+  border-radius: 2px;
+  overflow: hidden;
+  opacity: 1;
+  transition:
+    opacity 840ms ease-out,
+    transform 980ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.exhibit-dust-layer.is-cleared {
+  transform: translateY(-9px) scale(1.035);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.exhibit-dust-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.exhibit-dust-canvas:active {
+  cursor: grabbing;
+}
+
+.exhibit-dust-sparks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.exhibit-dust-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: rgba(46, 39, 35, 0.72);
+  border: 1px solid rgba(238, 208, 112, 0.36);
+  color: rgba(244, 237, 225, 0.92);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity 320ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.exhibit-dust-hint.is-hidden {
+  opacity: 0;
+}
+
+.exhibit-modal-fallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(155deg, #eadac6, #dec8ae);
+  border: 1px solid rgba(98, 72, 52, 0.22);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.exhibit-modal-fallback-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.exhibit-modal-fallback-badge {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  color: rgba(98, 72, 52, 0.78);
+}
+
+.exhibit-modal-fallback-title {
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #4a382c;
+}
+
+.exhibit-modal-fallback-caption {
+  font-family: Georgia, serif;
+  font-size: 0.875rem;
+  color: rgba(74, 56, 44, 0.72);
+}
+
+.exhibit-modal-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+  padding: 2px 4px;
+  min-height: 108px;
+  justify-content: center;
+  text-wrap: pretty;
+}
+
+/* Magical ink-on-parchment reveal: hidden while dusty, blooms after threshold */
+.exhibit-modal-title,
+.exhibit-modal-caption {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+}
+
+.exhibit-modal-title {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-inner-mat);
+}
+
+.exhibit-modal-caption {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: #f5e4cb;
+}
+
+.exhibit-modal-meta.is-already-cleaned .exhibit-modal-title,
+.exhibit-modal-meta.is-already-cleaned .exhibit-modal-caption {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  text-shadow: none;
+}
+
+.exhibit-modal-meta.is-ink-revealed .exhibit-modal-title {
+  animation: exhibit-ink-reveal 1150ms cubic-bezier(0.22, 1, 0.36, 1) 0ms forwards;
+}
+
+.exhibit-modal-meta.is-ink-revealed .exhibit-modal-caption {
+  animation: exhibit-ink-reveal 1250ms cubic-bezier(0.22, 1, 0.36, 1) 250ms forwards;
+}
+
+@keyframes exhibit-ink-reveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+
+    text-shadow: 0 0 14px rgba(238, 208, 112, 0.65);
+  }
+  45% {
+    opacity: 0.85;
+    transform: translate3d(0, 2px, 0);
+
+    text-shadow: 0 0 16px rgba(238, 208, 112, 0.45);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+
+    text-shadow: 0 0 0 rgba(238, 208, 112, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .museum-loader,
+  .museum-hud-btn,
+  .museum-joystick-knob,
+  .museum-proximity-wrap,
+  .museum-proximity-pill,
+  .exhibit-modal-backdrop,
+  .exhibit-modal-card,
+  .exhibit-dust-layer,
+  .exhibit-dust-hint {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+  }
+
+  .exhibit-modal-meta.is-ink-revealed .exhibit-modal-title,
+  .exhibit-modal-meta.is-ink-revealed .exhibit-modal-caption {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+    text-shadow: none;
+  }
+}
+
+.exhibit-modal-backdrop[data-wall='left'] {
+  --origin: -52px;
+  --twist: 14deg;
+}
+.exhibit-modal-backdrop[data-wall='right'] {
+  --origin: 52px;
+  --twist: -14deg;
+}
+.museum-viewport[data-phase='ticket'] .museum-dev-perf {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .museum-hud-top,
+  .museum-progress-badge,
+  .museum-joystick-base {
+    animation: reveal-control 0.46s cubic-bezier(0.22, 0.82, 0.3, 1) both;
+  }
+  .museum-progress-badge {
+    animation-duration: 0.55s;
+  }
+  .museum-joystick-base {
+    animation-duration: 0.68s;
+  }
+  .museum-viewport[data-leaving='true']
+    :is(
+      .museum-hud-top,
+      .museum-joystick-zone,
+      .museum-progress-badge,
+      .museum-proximity-wrap
+    ) {
+    animation: quiet-controls 0.24s ease-out both;
+  }
+  .museum-viewport[data-leaving='true']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: radial-gradient(
+      ellipse at center,
+      #fff1be 0%,
+      #ffcc7170 32%,
+      transparent 68%
+    );
+    animation: door-spill 1.42s cubic-bezier(0.52, 0, 0.73, 1) both;
+  }
+  .exhibit-modal-backdrop[data-closing='true'] {
+    animation: quiet-controls 0.29s ease-in both;
+  }
+  .exhibit-modal-backdrop[data-closing='true'] .exhibit-modal-card {
+    animation: exhibit-card-in 0.28s cubic-bezier(0.16, 0.68, 0.42, 1) reverse both;
+  }
+  .exhibit-modal-frame[data-revealed='true']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      106deg,
+      transparent 24%,
+      #ffe6a840 42%,
+      #fffae67d 49%,
+      transparent 68%
+    );
+    animation: light-pass 1.17s ease-in-out both;
+  }
+  .museum-proximity-pill.is-portal-ready::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    pointer-events: none;
+    border-radius: inherit;
+    border: 1px solid var(--color-ticket);
+    animation: door-call 2.85s ease-out infinite;
+  }
+}
+@keyframes reveal-control {
+  from {
+    opacity: 0;
+    transform: translateY(9px) scale(0.93);
+  }
+  73% {
+    transform: translateY(-1px) scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes quiet-controls {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes door-spill {
+  from {
+    opacity: 0;
+    transform: scale(0.12);
+  }
+  to {
+    opacity: 1;
+    transform: scale(4);
+    background-color: #fff1be;
+  }
+}
+@keyframes door-call {
+  0%,
+  28% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  45% {
+    opacity: 0.68;
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: scale(1.1, 1.37);
+  }
+}
+@keyframes light-pass {
+  from {
+    opacity: 0;
+    transform: translateX(-90%);
+  }
+  40% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(90%);
+  }
+}
+
+.museum-viewport {
+  --dock: max(22px, env(safe-area-inset-bottom));
+  --paper: #ffedc3;
+  --wine: #522938;
+  --rim: #c5955e;
+}
+.museum-viewport[data-touch='true'] {
+  --dock: calc(max(22px, env(safe-area-inset-bottom)) + 114px);
+}
+.museum-hud-top {
+  gap: 7px;
+  right: auto;
+  left: max(10px, env(safe-area-inset-left));
+  top: max(10px, env(safe-area-inset-top));
+}
+.museum-hud-btn,
+.museum-guide,
+.museum-proximity-pill,
+.museum-progress-badge,
+.museum-reset {
+  background-color: #382429f7;
+  border: 1px solid var(--rim);
+  color: var(--paper);
+  box-shadow:
+    inset 0 0 0 3px #40262c,
+    inset 0 0 0 4px #8a5c464a,
+    0 4px 13px #311d193d;
+  border-radius: 11px;
+}
+.museum-hud-btn {
+  padding: 9px 13px;
+  font-size: 14px;
+}
+.museum-hud-btn.reset-show {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.museum-progress-badge,
+.museum-progress-badge.is-complete {
+  right: max(10px, env(safe-area-inset-right));
+  top: max(10px, env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 13px;
+  min-height: 44px;
+  font: 600 17px var(--font-sans);
+  color: #ffedb6;
+  background: var(--wine);
+  border-color: #ffdb84;
+}
+.museum-progress-badge:before {
+  content: '';
+  background: #f3cf80;
+  width: 13px;
+  height: 18px;
+  margin-right: 7px;
+  clip-path: polygon(50% 0, 63% 40%, 100% 50%, 63% 60%, 50% 100%, 37% 60%, 0 50%, 37% 40%);
+}
+.museum-progress-badge.is-complete {
+  background: #f5d184;
+  color: #492230;
+  box-shadow:
+    inset 0 0 0 3px #f5d184,
+    inset 0 0 0 4px #865935,
+    0 0 22px #e9aa5780;
+}
+.is-complete.museum-progress-badge:before {
+  background: #763449;
+}
+.museum-guide {
+  position: absolute;
+  bottom: var(--dock);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 11px 19px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+}
+.museum-guide[hidden],
+.museum-viewport[data-leaving='true'] .museum-guide {
+  display: none;
+}
+.museum-guide strong,
+.museum-guide span {
+  display: block;
+}
+.museum-guide strong {
+  font: 600 19px/1.15 var(--font-serif);
+  margin-bottom: 3px;
+}
+.museum-guide span {
+  color: #ead3b8;
+}
+.museum-guide svg {
+  flex-shrink: 0;
+  transition: transform 0.26s ease-out;
+}
+.museum-proximity-wrap {
+  bottom: var(--dock);
+}
+.museum-guide:not([hidden]) + .museum-proximity-wrap {
+  bottom: calc(var(--dock) + 105px);
+}
+.museum-proximity-pill,
+.museum-proximity-pill.is-locked,
+.museum-proximity-pill.is-portal-ready {
+  background: #ffe6b5;
+  border-color: #9c6e48;
+  color: #39202c;
+  box-shadow: 0 4px 14px #4e281e57;
+  min-height: 48px;
+  font-size: 14px;
+}
+.museum-proximity-pill.is-locked .museum-proximity-title,
+.museum-proximity-muted {
+  color: #522938;
+}
+.museum-proximity-action {
+  padding: 6px 10px;
+  background: var(--wine);
+  font-size: 13px;
+  color: #fff2ce;
+}
+.museum-joystick-base {
+  border: 1px solid #ebc185bd;
+  background: #341e25bb;
+  box-shadow: inset 0 0 0 5px #5b343344;
+}
+.museum-joystick-knob,
+.museum-joystick-base.is-dragging .museum-joystick-knob {
+  background: #efc987;
+  border-color: #fbe4b7;
+  box-shadow: inset 0 0 0 3px #b98c53;
+}
+.museum-joystick-crosshair {
+  border-color: #f4dca878;
+}
+.museum-reset {
+  width: min(360px, 92vw);
+  text-align: center;
+  padding: 26px 19px;
+}
+.museum-reset::backdrop {
+  background: #241720bf;
+}
+.museum-reset h2 {
+  margin: 0;
+  font: 600 29px var(--font-serif);
+}
+.museum-reset p {
+  line-height: 1.5;
+  margin: 12px auto 21px;
+  font-size: 15px;
+}
+.museum-reset button {
+  min-width: 94px;
+  margin: 0 4px;
+}
+.museum-reset button:last-child {
+  background: var(--paper);
+  color: #422633;
+  box-shadow: none;
+}
+.exhibit-dust-hint {
+  white-space: normal;
+  text-align: center;
+  max-width: 94%;
+  width: max-content;
+}
+@media (max-width: 365px) {
+  .museum-hud-btn {
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+  .museum-progress-badge,
+  .museum-progress-badge.is-complete {
+    padding: 0 8px;
+  }
+  .museum-guide {
+    padding: 10px 12px;
+  }
+}
+@media (max-height: 520px) {
+  .museum-viewport[data-touch='true'] {
+    --dock: 10px;
+  }
+  .museum-joystick-zone {
+    left: auto;
+    right: max(12px, env(safe-area-inset-right));
+    transform: none;
+    bottom: 14px;
+  }
+  .museum-guide {
+    padding: 9px 12px;
+    font-size: 12px;
+    max-width: calc(100% - 248px);
+  }
+  .museum-guide strong {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .museum-guide svg {
+    transition: none;
+  }
+}
+
+.exhibit-modal-header strong {
+  margin-right: auto;
+  color: #f7d598;
+  font: 600 19px var(--font-serif);
+}
+.museum-guide .goal {
+  color: #ffe9b8;
+  border-bottom: 1px solid #e7a76454;
+  padding-bottom: 5px;
+  margin-bottom: 5px;
+}
+@media (max-height: 520px) {
+  .museum-guide .goal {
+    display: none;
+  }
+  .museum-guide:not([hidden]) + .museum-proximity-wrap {
+    bottom: calc(var(--dock) + 79px);
+  }
+}
+@media (max-width: 355px) {
+  .museum-guide .goal {
+    font-size: 12px;
+  }
+}
+
+.museum-chapter {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  padding: max(68px, 15svh) 8px 10svh;
+  pointer-events: none;
+  text-align: center;
+  font: 600 clamp(31px, min(10vw, 7svh), 66px) / 1.06 var(--font-serif);
+  color: #fff2d7;
+  text-shadow: 0 2px 9px #31191a;
+  background: radial-gradient(ellipse at 50% 54%, #351d20bd, #3b202151 54%, transparent 73%);
+  animation: chapter-light 4.4s ease-in-out both;
+}
+.museum-chapter em {
+  display: block;
+  font-size: 0.79em;
+  font-weight: 400;
+  color: #ffdc9f;
+  margin-top: 0.14em;
+}
+.museum-chapter::after {
+  content: '';
+  display: block;
+  margin: 0.38em auto 0;
+  width: 3.8em;
+  height: 0.34em;
+  background: linear-gradient(90deg, transparent, #f7ce82, transparent);
+  clip-path: polygon(
+    0 46%,
+    46% 46%,
+    50% 0,
+    54% 46%,
+    100% 46%,
+    100% 54%,
+    54% 54%,
+    50% 100%,
+    46% 54%,
+    0 54%
+  );
+}
+@keyframes chapter-light {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  24%,
+  71% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .museum-chapter span,
+  .museum-chapter em {
+    display: block;
+    animation: chapter-type 1.55s cubic-bezier(0.2, 0.7, 0.21, 1) both;
+  }
+  .museum-chapter em {
+    animation-delay: 0.35s;
+  }
+  .museum-chapter::after {
+    animation: chapter-gold 1.2s 0.62s ease-out both;
+  }
+  .exhibit-modal-frame[data-revealed='true'] img {
+    animation: exhibit-fade-in 680ms ease-out;
+  }
+}
+@keyframes chapter-type {
+  from {
+    opacity: 0;
+    transform: translateY(0.36em);
+    letter-spacing: 0.045em;
+  }
+}
+@keyframes chapter-gold {
+  from {
+    opacity: 0;
+    transform: scaleX(0.1);
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .exhibit-modal-card {
+    width: min(720px, 100%);
+    display: grid;
+    grid-template-columns: 52% 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .exhibit-modal-frame {
+    grid-row: 1/3;
+    max-height: calc(100svh - 80px);
+  }
+  .museum-chapter {
+    padding-top: 58px;
+  }
+}
+
+.museum-viewport[data-door-shot]
+  :is(
+    .museum-hud-top,
+    .museum-joystick-zone,
+    .museum-progress-badge,
+    .museum-proximity-wrap,
+    .museum-guide
+  ) {
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portal-arrival {
+    position: fixed;
+    inset: 0;
+    z-index: 125;
+    pointer-events: none;
+    background: #fff1be;
+    animation: portal-arrive 0.95s ease-in-out both;
+  }
+}
+@keyframes portal-arrive {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
