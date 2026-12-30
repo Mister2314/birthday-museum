@@ -18,6 +18,8 @@
 
 ## How it works
 
+Choose a language on the first screen. Your friend can choose their own when they open the gift.
+
 1. **Name the museum.** Enter your friend’s name and pick an optional song. The music starts when they tear their ticket.
 2. **Fill the gallery.** Walk up to each of the five frames, add a photo and write a few words about that day. Your friend will wipe the dust away to reveal each memory.
 3. **Light up the cake.** Write one to three wishes. Each gets a candle and an optional six-second voice message. Your friend lights the candles, makes a wish of their own and blows into the microphone. A star with their name appears before your letter opens.

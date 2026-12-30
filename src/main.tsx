@@ -1,3 +1,4 @@
+import { LanguageEntrance } from './components/LanguageEntrance';
 import { GiftError } from './components/GiftError';
 import { msg } from './i18n';
 import { openLink } from './link';
@@ -38,4 +39,4 @@ async function launch() {
   }
 }
 window.addEventListener('hashchange', () => location.reload());
-void launch();
+root.render(<LanguageEntrance enter={launch} />);

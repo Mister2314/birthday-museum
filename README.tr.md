@@ -18,6 +18,8 @@
 
 ## Nasıl çalışır?
 
+İlk ekranda dilini seç. Arkadaşın da hediyeyi açarken istediği dili seçebilir.
+
 1. **Müzeye ad ver.** Arkadaşının adını yaz. İstersen birlikte dinlediğiniz bir şarkıyı seç. Arkadaşın bileti yırttığında müzik başlayacak.
 2. **Beş anı seç.** Her çerçeveye yaklaş, bir fotoğraf ekle ve o günden aklında kalanları yaz. Arkadaşın çerçevelerin tozunu sildikçe anılarınız birer birer ortaya çıkacak.
 3. **Dileklerini yaz.** Bir, iki veya üç dilek yazabilirsin. Her dileğin kendi mumu var. İstersen her biri için altı saniyelik bir ses kaydı ekle. Arkadaşın mumları yakacak, kendi dileğini tutup mikrofona üfleyecek. Gökyüzünde adını taşıyan bir yıldız parlayacak, ardından mektubun açılacak.

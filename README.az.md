@@ -18,6 +18,8 @@
 
 ## Hədiyyəni necə hazırlayım?
 
+İlk ekranda dili seç. Dostun da hədiyyəni açanda istədiyi dili seçə bilər.
+
 1. **Muzeyə ad ver.** Dostunun adını yaz. İstəsən, birlikdə dinlədiyiniz bir mahnını seç. Dostun bileti cıranda musiqi başlayacaq.
 2. **Beş xatirə seç.** Muzeydə hər çərçivəyə yaxınlaş, bir şəkil əlavə et və həmin gündən yadında qalanları yaz. Dostun tozu sildikcə xatirələriniz bir-bir üzə çıxacaq.
 3. **Diləklərini yaz.** Bir, iki və ya üç dilək seçə bilərsən. Hər diləyin öz şamı var. İstəsən, hər biri üçün altı saniyəlik səs yaz. Dostun şamları yandıracaq, öz arzusunu tutub mikrofona üfürəcək. Göydə onun adını daşıyan ulduz parlayacaq, sonra məktubun açılacaq.

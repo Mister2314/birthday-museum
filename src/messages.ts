@@ -455,5 +455,6 @@ export const messages = {
     en: 'Open the gift in a browser.',
     tr: 'Hediyeyi tarayıcıda aç.',
   },
+  chooseLanguage: { az: 'Dilini seç', en: 'Choose your language', tr: 'Dilini seç' },
   language: { az: 'Dil', en: 'Language', tr: 'Dil' },
 } as const;
