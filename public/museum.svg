@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Xatirə muzeyi</title>
+  <rect width="32" height="32" rx="7" fill="#482438"/>
+  <path fill="#ffda89" d="M3 10 16 3l13 7v2H3zm1 15h24v3H4zm2-11h4v11H6zm16 0h4v11h-4z"/>
+  <path fill="#fff5d4" d="M16 12c.6 4.3 1.5 5.4 5 6-3.5.6-4.4 1.7-5 6-.6-4.3-1.5-5.4-5-6 3.5-.6 4.4-1.7 5-6Z"/>
+  <circle cx="16" cy="8" r="1.6" fill="#713349"/>
+</svg>
