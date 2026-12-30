@@ -1,3 +1,4 @@
+import { msg, useLanguage } from './i18n';
 import { Delivery, Invitation } from './components/Delivery';
 import { album, visiting } from './config/wishes';
 import { Welcome, Letters } from './components/Setup';
@@ -9,6 +10,7 @@ import { TicketGate } from './components/TicketGate.tsx';
 import type { AppPhase } from './types/museum.ts';
 
 export default function App({ gift }: { gift?: { music?: File } }) {
+  useLanguage();
   const [invited, invite] = useState(!!gift);
   const [preview, show] = useState(false);
   const [guest, setGuest] = useState(false);
@@ -101,7 +103,7 @@ export default function App({ gift }: { gift?: { music?: File } }) {
       />
       {waiting || (!prepared && phase === 'ticket') ? (
         <div role="status" className="setup preparing">
-          <p>Bilet hazırlanır…</p>
+          <p>{msg('ticketBusy')}</p>
         </div>
       ) : (
         phase !== 'museum' && (

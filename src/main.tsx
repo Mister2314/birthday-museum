@@ -1,3 +1,5 @@
+import { GiftError } from './components/GiftError';
+import { msg } from './i18n';
 import { openLink } from './link';
 import { unpack } from './gift';
 import { StrictMode } from 'react';
@@ -17,7 +19,7 @@ async function launch() {
   if (hash.startsWith('#gift='))
     root.render(
       <main className="setup preparing">
-        <p>Hədiyyən açılır…</p>
+        <p>{msg('open')}</p>
       </main>,
     );
   try {
@@ -32,28 +34,7 @@ async function launch() {
       </StrictMode>,
     );
   } catch {
-    root.render(
-      <main className="setup">
-        <form>
-          <h1>Hədiyyə açılmadı</h1>
-          <p className="guide">
-            İnternet bağlantını yoxla və linkin tam göndərildiyinə əmin ol.
-          </p>
-          <button type="button" onClick={() => location.reload()}>
-            Yenidən yoxla
-          </button>
-          <button
-            className="plain"
-            type="button"
-            onClick={() => {
-              location.hash = 'create';
-            }}
-          >
-            Öz muzeyini yarat
-          </button>
-        </form>
-      </main>,
-    );
+    root.render(<GiftError />);
   }
 }
 window.addEventListener('hashchange', () => location.reload());

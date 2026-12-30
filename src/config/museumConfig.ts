@@ -1,3 +1,4 @@
+import { msg } from '../i18n';
 import type { AABB2D, ExhibitConfig, PaintingSlot } from '../types/museum.ts';
 
 import { album, persist } from './wishes';
@@ -172,7 +173,9 @@ export const PAINTING_SLOTS: readonly PaintingSlot[] = [
 export const EXHIBITS: readonly ExhibitConfig[] = [
   {
     id: 'painting-1',
-    title: 'Xatirə I',
+    get title() {
+      return msg('memory') + ' I';
+    },
     caption: '',
     imageUrl: '',
     wall: 'left',
@@ -184,7 +187,9 @@ export const EXHIBITS: readonly ExhibitConfig[] = [
   },
   {
     id: 'painting-2',
-    title: 'Xatirə II',
+    get title() {
+      return msg('memory') + ' II';
+    },
     caption: '',
     imageUrl: '',
     wall: 'left',
@@ -196,7 +201,9 @@ export const EXHIBITS: readonly ExhibitConfig[] = [
   },
   {
     id: 'painting-3',
-    title: 'Xatirə III',
+    get title() {
+      return msg('memory') + ' III';
+    },
     caption: '',
     imageUrl: '',
     wall: 'right',
@@ -208,7 +215,9 @@ export const EXHIBITS: readonly ExhibitConfig[] = [
   },
   {
     id: 'painting-4',
-    title: 'Xatirə IV',
+    get title() {
+      return msg('memory') + ' IV';
+    },
     caption: '',
     imageUrl: '',
     wall: 'right',
@@ -220,7 +229,9 @@ export const EXHIBITS: readonly ExhibitConfig[] = [
   },
   {
     id: 'painting-5',
-    title: 'Xatirə V',
+    get title() {
+      return msg('memory') + ' V';
+    },
     caption: '',
     imageUrl: '',
     wall: 'far',

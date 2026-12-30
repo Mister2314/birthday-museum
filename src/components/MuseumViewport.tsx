@@ -1,3 +1,4 @@
+import { msg } from '../i18n';
 import { album, visiting, restart } from '../config/wishes';
 import { PhotoForm } from './Setup';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -37,7 +38,7 @@ function ExhibitFallbackCard({ exhibit }: { exhibit: ExhibitConfig }) {
   return (
     <div className="exhibit-modal-fallback" aria-hidden="true">
       <div className="exhibit-modal-fallback-art">
-        <span className="exhibit-modal-fallback-badge">Xatirə muzeyi</span>
+        <span className="exhibit-modal-fallback-badge">{msg('museum')}</span>
         <span className="exhibit-modal-fallback-title">{exhibit.title}</span>
         <span className="exhibit-modal-fallback-caption">{exhibit.caption}</span>
       </div>
@@ -397,9 +398,7 @@ function DustRevealOverlay({
         }
         aria-hidden="true"
       >
-        {matchMedia('(pointer: coarse)').matches
-          ? 'Barmağınla tozu sil'
-          : 'Siçanı basılı saxlayıb tozu sil'}
+        {matchMedia('(pointer: coarse)').matches ? msg('finger') : msg('mouse')}
       </span>
     </div>
   );
@@ -485,7 +484,7 @@ export function MuseumViewport({
         scene.mount();
       } catch {
         setMountFailed(true);
-        setLoadError('Bu cihazda muzeyi açmaq mümkün olmadı.');
+        setLoadError(msg('unsupported'));
         onPrepared();
       }
     });
@@ -663,7 +662,7 @@ export function MuseumViewport({
       data-touch={touch}
       data-leaving={leaving}
       className={ready ? 'museum-viewport is-ready' : 'museum-viewport'}
-      aria-label="Sərgi zalı"
+      aria-label={msg('hall')}
     >
       <div ref={hostRef} className="museum-canvas-host" />
 
@@ -675,8 +674,8 @@ export function MuseumViewport({
             if (event.animationName === 'chapter-light') setWelcomed(true);
           }}
         >
-          <span>Xatirə muzeyinə</span>
-          <em>xoş gəlmisən</em>
+          <span>{msg('chapter')}</span>
+          <em>{msg('welcome')}</em>
         </div>
       )}
 
@@ -694,7 +693,7 @@ export function MuseumViewport({
           }
           aria-live="polite"
           key={cleanedCount}
-          aria-label={`Təmizlənmiş xatirələr: ${cleanedCount} / ${totalExhibits}`}
+          aria-label={`${msg('cleaned')}: ${cleanedCount} / ${totalExhibits}`}
         >
           <span>
             {cleanedCount} / {totalExhibits}
@@ -704,7 +703,7 @@ export function MuseumViewport({
 
       {contextLost ? (
         <div className="museum-context-fallback" role="status">
-          Qrafik səhnə bərpa olunur...
+          {msg('restoring')}
         </div>
       ) : null}
 
@@ -721,17 +720,13 @@ export function MuseumViewport({
             onMoveInput={handleMoveInput}
           />
           <dialog ref={resetRef} className="museum-reset" onClose={() => confirm(false)}>
-            <h2>Yenidən başlayaq?</h2>
-            <p>
-              {visiting
-                ? 'Hədiyyədən çıxıb öz muzeyini yaratmaq istəyirsən?'
-                : 'Ad, şəkillər, səslər və bütün yazılar bu vərəqdən silinəcək.'}
-            </p>
+            <h2>{msg('confirm')}</h2>
+            <p>{visiting ? msg('leave') : msg('loss')}</p>
             <button className="museum-hud-btn" onClick={() => resetRef.current?.close()}>
-              Geri
+              {msg('back')}
             </button>
             <button className="museum-hud-btn" onClick={restart}>
-              {visiting ? 'Öz muzeyini yarat' : 'Sıfırla'}
+              {visiting ? msg('create') : msg('reset')}
             </button>
           </dialog>
           <div className="museum-guide" hidden={isModalOpen || (showProximityPill && atGoal)}>
@@ -741,16 +736,10 @@ export function MuseumViewport({
             </svg>
             <div>
               {cleanedCount === 0 && (
-                <span className="goal">
-                  {visiting
-                    ? '5 şəklin tozunu sil, xatirələri aç'
-                    : '5 çərçivəyə şəkil əlavə et, tozunu sil'}
-                </span>
+                <span className="goal">{visiting ? msg('find') : msg('fill')}</span>
               )}
               <strong ref={guideRef} />
-              <span>
-                {touch ? 'Aşağıdakı dairəni sürüşdür' : 'W A S D düymələri ilə hərəkət et'}
-              </span>
+              <span>{touch ? msg('touch') : msg('keys')}</span>
             </div>
           </div>
         </>
@@ -766,9 +755,9 @@ export function MuseumViewport({
         {proximityTarget ? (
           proximityTarget.kind === 'door' && !isDoorUnlocked ? (
             <div className="museum-proximity-pill is-locked" role="status">
-              <span className="museum-proximity-title">Qapı kilidlidir</span>
+              <span className="museum-proximity-title">{msg('locked')}</span>
               <span className="museum-proximity-muted">
-                {remainingCount}/{totalExhibits} xatirə qalıb
+                {remainingCount}/{totalExhibits} {msg('remaining')}
               </span>
             </div>
           ) : (
@@ -784,18 +773,18 @@ export function MuseumViewport({
             >
               {proximityTarget.kind === 'door' ? (
                 <>
-                  <span className="museum-proximity-title">Ad günü kainatı</span>
-                  <span className="museum-proximity-action">Daxil ol</span>
+                  <span className="museum-proximity-title">{msg('party')}</span>
+                  <span className="museum-proximity-action">{msg('enter')}</span>
                 </>
               ) : (
                 <>
                   <span className="museum-proximity-title">{proximityTarget.title}</span>
                   <span className="museum-proximity-action">
                     {cleanedIds.has(proximityTarget.id)
-                      ? 'Yenidən bax'
+                      ? msg('review')
                       : album.photos[proximityTarget.id]
-                        ? 'Tozunu sil'
-                        : 'Şəkil yüklə'}
+                        ? msg('wipe')
+                        : msg('upload')}
                   </span>
                 </>
               )}
@@ -818,7 +807,7 @@ export function MuseumViewport({
           <div className="exhibit-modal-card" onClick={(event) => event.stopPropagation()}>
             <div className="exhibit-modal-header">
               <strong role="status">
-                {isDoorUnlocked ? 'Qapı açıldı' : activeExhibit.title} · {cleanedCount} /{' '}
+                {isDoorUnlocked ? msg('unlocked') : activeExhibit.title} · {cleanedCount} /{' '}
                 {totalExhibits}
               </strong>
               <button
@@ -826,7 +815,7 @@ export function MuseumViewport({
                 className="museum-hud-btn exhibit-modal-close"
                 onClick={handleCloseModal}
               >
-                Bağla
+                {msg('close')}
               </button>
             </div>
 
@@ -890,7 +879,7 @@ export function MuseumViewport({
                 </div>
                 {!visiting && (
                   <button className="change-photo" onClick={() => setEditing(true)}>
-                    Şəkli dəyiş
+                    {msg('change')}
                   </button>
                 )}
               </>
@@ -903,12 +892,12 @@ export function MuseumViewport({
         <div className="museum-loader" role="status" aria-live="polite">
           <div className="museum-loader-top">
             <button type="button" className="museum-hud-btn" onClick={onBackToTicket}>
-              Biletə qayıt
+              {msg('returnTicket')}
             </button>
           </div>
 
           <div className="museum-loader-center">
-            <span className="museum-loader-edition">Xatirə muzeyi</span>
+            <span className="museum-loader-edition">{msg('museum')}</span>
             <p className="museum-loader-stage">{loadError}</p>
 
             {!mountFailed && (
@@ -919,7 +908,7 @@ export function MuseumViewport({
                   disabled={retrying}
                   onClick={handleRetryLoad}
                 >
-                  {retrying ? 'Yenidən yoxlanılır…' : 'Yenidən yoxla'}
+                  {retrying ? msg('retrying') : msg('retry')}
                 </button>
               </div>
             )}

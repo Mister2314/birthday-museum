@@ -1,3 +1,4 @@
+import { language } from './i18n';
 import { unpack } from './gift';
 
 const limit = 32 * 1024 ** 2;
@@ -48,7 +49,18 @@ async function store(data: ArrayBuffer) {
     id = pathname.slice(6, -4);
   }
   // Only the ciphertext goes to storage. The fragment stays in the browser.
-  return location.origin + location.pathname + '#gift=' + host + '.' + id + '.' + hex(secret);
+  return (
+    location.origin +
+    location.pathname +
+    '?lang=' +
+    language +
+    '#gift=' +
+    host +
+    '.' +
+    id +
+    '.' +
+    hex(secret)
+  );
 }
 
 export async function publish(file: File) {

@@ -1,3 +1,5 @@
+import { Languages } from './Languages';
+import { msg } from '../i18n';
 import { Voice } from './Voice';
 import { maxMusic } from '../gift';
 import { useState } from 'react';
@@ -42,34 +44,31 @@ export function Welcome({ start }: { start: (file?: File) => void }) {
           start(song);
         }}
       >
+        <Languages />
         <Crest />
-        <small>Xatirə muzeyi</small>
+        <small>{msg('museum')}</small>
         <h1>
-          <label htmlFor="guest">Kimin ad günüdür?</label>
+          <label htmlFor="guest">{msg('whose')}</label>
         </h1>
-        <p className="guide">
-          Dostunun adını yaz, onun adına bir xatirə muzeyi yaradaq. Birlikdə çəkdirdiyiniz 5 şəkli
-          seçib hər birinin hekayəsini yazacaqsan. Dostun çərçivələrin tozunu silib şəkilləri
-          tapacaq. Sonra onu ad günü tortu, diləklərin və məktubun gözləyir.
-        </p>
+        <p className="guide">{msg('intro')}</p>
         <input
           id="guest"
           autoComplete="off"
           value={name}
-          placeholder="Dostunun adı"
+          placeholder={msg('name')}
           required
           maxLength={18}
           onChange={(e) => setName(e.target.value)}
         />
         <label className="file-row">
-          {song?.name || 'Fon musiqisi seç · istəyə görə'}
+          {song?.name || msg('music')}
           <input
             type="file"
             accept="audio/*"
             onChange={(e) => {
               const file = e.target.files?.[0];
               if (file && (file.size > maxMusic || !file.type.startsWith('audio/'))) {
-                report('12 MB-a qədər musiqi seç.');
+                report(msg('musicLimit'));
                 setSong(undefined);
                 e.target.value = '';
                 return;
@@ -79,29 +78,26 @@ export function Welcome({ start }: { start: (file?: File) => void }) {
             }}
           />
         </label>
-        <p className="hint">
-          Birlikdə dinlədiyiniz bir mahnını seçə bilərsən. Dostun bileti cıranda musiqi
-          avtomatik başlayacaq və muzeydən son məktuba qədər fonda səslənəcək.
-        </p>
+        <p className="hint">{msg('musicHint')}</p>
         <button disabled={!name.trim()}>
-          {album.name && name.trim() === album.name ? 'Davam et' : 'Bileti hazırla'}
+          {album.name && name.trim() === album.name ? msg('next') : msg('makeTicket')}
         </button>
         {album.name && (
           <button
             type="button"
             className="plain"
             onClick={() => {
-              if (!window.confirm('Şəkillər və yazılar silinsin?')) return;
+              if (!window.confirm(msg('erasePrompt'))) return;
               resetAlbum();
               setName('');
               setSong(undefined);
             }}
           >
-            Yadda saxlananları sil
+            {msg('clear')}
           </button>
         )}
         {error && <p role="alert">{error}</p>}
-        <p className="privacy">Sonda hazır muzeyin linkini dostuna göndərə biləcəksən.</p>
+        <p className="privacy">{msg('linkHint')}</p>
       </form>
     </main>
   );
@@ -135,17 +131,15 @@ export function Letters({ done }: { done: () => void }) {
         }}
       >
         <small>
-          {album.name} üçün{step >= 0 && ' · ' + (step + 1) + ' / ' + (count + 1)}
+          {msg('forName', album.name)}
+          {step >= 0 && ' · ' + (step + 1) + ' / ' + (count + 1)}
         </small>
         {step < 0 ? (
           <>
             <Crest />
-            <h1>Neçə dilək yazmaq istəyirsən?</h1>
-            <p className="guide">
-              Hər diləyin üçün tortda bir çəhrayı şam olacaq. Dostun şamı yandıranda
-              diləyini oxuyacaq, səsini də yazsan, səni eşidəcək. Əlavə qızılı şam isə onun öz arzusu üçündür.
-            </p>
-            <div className="count" role="group" aria-label="Diləklərin sayı">
+            <h1>{msg('count')}</h1>
+            <p className="guide">{msg('countHint')}</p>
+            <div className="count" role="group" aria-label={msg('countLabel')}>
               {[1, 2, 3].map((n) => (
                 <button
                   className="plain"
@@ -163,23 +157,17 @@ export function Letters({ done }: { done: () => void }) {
           <>
             <h1>
               <label htmlFor="line">
-                {last
-                  ? 'Dostuna bir məktub yaz'
-                  : ['İlk', 'İkinci', 'Üçüncü'][step] + ' diləyini yaz'}
+                {last ? msg('letter') : [msg('first'), msg('second'), msg('third')][step]}
               </label>
             </h1>
-            <p className="guide">
-              {last
-                ? 'Dostun şamları üfürəndə göydə onun adını daşıyan bir ulduz görünəcək. Sonra bu məktub açılacaq və dostun yazdıqlarını oxuyacaq.'
-                : 'Dostuna nə arzulayırsan? O, şamı yandıranda yazdığın sözlər alovun üstündə görünəcək.'}
-            </p>
+            <p className="guide">{last ? msg('letterHint') : msg('wishHint')}</p>
             <textarea
               key={step}
               id="line"
               required
               rows={last ? 6 : 3}
               maxLength={last ? undefined : 76}
-              placeholder={last ? 'Sözlərini bura yaz…' : 'Ona nə arzulayırsan?'}
+              placeholder={last ? msg('writeLetter') : msg('writeWish')}
               value={text}
               onChange={(e) =>
                 last
@@ -191,12 +179,7 @@ export function Letters({ done }: { done: () => void }) {
                     )
               }
             />
-            {last && (
-              <p className="hint">
-                “Hədiyyəni hazırla” düyməsinə basanda muzeyin şifrələnib saxlanacaq. Linki
-                olan hər kəs hədiyyəni aça biləcək.
-              </p>
-            )}
+            {last && <p className="hint">{msg('privacy')}</p>}
             {!last && (
               <Voice
                 key={'voice' + step}
@@ -210,7 +193,7 @@ export function Letters({ done }: { done: () => void }) {
           </>
         )}
         <button disabled={busy || (step >= 0 && !text.trim())}>
-          {last ? 'Hədiyyəni hazırla' : 'Davam et'}
+          {last ? msg('makeGift') : msg('next')}
         </button>
         {step >= 0 && (
           <button
@@ -219,7 +202,7 @@ export function Letters({ done }: { done: () => void }) {
             className="plain"
             onClick={() => go(step - 1)}
           >
-            Geri
+            {msg('back')}
           </button>
         )}
       </form>
@@ -244,7 +227,7 @@ export function PhotoForm({ id, done }: { id: string; done: () => void }) {
       }}
     >
       <label className="file-row">
-        {busy ? 'Şəkil hazırlanır…' : url ? 'Şəkil seçildi · Dəyiş' : 'Şəkil yüklə'}
+        {busy ? msg('photoBusy') : url ? msg('photoReady') : msg('upload')}
         <input
           disabled={busy}
           type="file"
@@ -259,7 +242,7 @@ export function PhotoForm({ id, done }: { id: string; done: () => void }) {
             try {
               setUrl(await resizePhoto(file));
             } catch {
-              setError('20 MB-a qədər JPG, PNG və ya WebP şəkli seç.');
+              setError(msg('photoLimit'));
             } finally {
               setBusy(false);
             }
@@ -268,18 +251,18 @@ export function PhotoForm({ id, done }: { id: string; done: () => void }) {
       </label>
       {error && <p role="alert">{error}</p>}
       <label>
-        Dostun tozu siləndə bu yazını görəcək
+        {msg('caption')}
         <textarea
           rows={3}
           required
-          placeholder="Bu anı bir neçə sözlə təsvir et…"
+          placeholder={msg('captionHint')}
           value={caption}
           maxLength={140}
           onChange={(e) => setCaption(e.target.value)}
         />
       </label>
       <button className="museum-hud-btn" disabled={!url || busy || !caption.trim()}>
-        Yerləşdir və tozunu sil
+        {msg('hang')}
       </button>
     </form>
   );

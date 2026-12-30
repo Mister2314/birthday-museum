@@ -1,3 +1,4 @@
+import { msg } from '../i18n';
 type Photo = { url: string; caption: string; clean: boolean };
 type Album = {
   name: string;
@@ -56,7 +57,7 @@ export function createOwn() {
   location.hash = 'create';
   location.reload();
 }
-export const star = () => album.name + ' ulduzu';
+export const star = () => msg('star', album.name);
 
 export function persist() {
   if (visiting) return true;

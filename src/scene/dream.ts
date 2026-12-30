@@ -1,3 +1,4 @@
+import { msg } from '../i18n';
 import { wishes, album, star as starTitle } from '../config/wishes';
 export type Phase =
   | 'passage'
@@ -570,7 +571,7 @@ export function story(done: (blob: Blob) => void) {
   c.fillText(starTitle(), 180, 302, 326);
   c.font = '16px Georgia,serif';
   c.fillStyle = gold;
-  c.fillText('Ad günün mübarək!', 180, 351);
+  c.fillText(msg('birthday'), 180, 351);
   companion(c, 179, 463, -0.09, 1, 0.4);
   for (let i = 0; i < 7; i++)
     flower(c, 112 + i * 22, 490 + 6 * sin(i), 0.85 + 0.26 * cos(i), i * 0.7, !!(i % 2));

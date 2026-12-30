@@ -1,5 +1,7 @@
+import { Languages } from './Languages';
+import { msg } from '../i18n';
 import { useEffect, useState } from 'react';
-import { album, createOwn, wishes } from '../config/wishes';
+import { album, createOwn } from '../config/wishes';
 import { publish } from '../link';
 import { snapshot, offlineCopy, save } from '../gift';
 import { Crest } from './Setup';
@@ -13,15 +15,14 @@ export function Invitation({ enter }: { enter: () => void }) {
           enter();
         }}
       >
+        <Languages />
         <Crest />
-        <small>Xatirə muzeyi</small>
-        <h1>{album.name}, bu muzey sənindir</h1>
-        <p className="guide">
-          Beş çərçivənin tozunu sil. Sonuncu xatirənin arxasında ad günü sürprizin var.
-        </p>
-        <button>Biletimi aç</button>
+        <small>{msg('museum')}</small>
+        <h1>{msg('invite', album.name)}</h1>
+        <p className="guide">{msg('inviteHint')}</p>
+        <button>{msg('openTicket')}</button>
         <button className="plain" type="button" onClick={createOwn}>
-          Öz muzeyini yarat
+          {msg('create')}
         </button>
       </form>
     </main>
@@ -58,12 +59,12 @@ export function Delivery({
       if (live)
         fail(
           error.message === '429'
-            ? 'Bu cihazdan bir neçə hədiyyə hazırlandı. Bir az sonra yenidən yoxla.'
+            ? msg('tooMany')
             : error.message === 'size'
-              ? 'Fayl çox böyükdür. Daha kiçik musiqi ilə yenidən yoxla.'
+              ? msg('large')
               : error.message === '503'
-                ? 'Saxlama xidməti hazır deyil. Sayt sahibindən Vercel Blob bağlantısını yoxlamağı xahiş et.'
-                : 'Link yaradılmadı. Yenidən yoxla və ya hədiyyəni fayl kimi saxla.',
+                ? msg('storage')
+                : msg('failed'),
         );
     });
     return () => {
@@ -73,10 +74,10 @@ export function Delivery({
   async function copy() {
     try {
       await navigator.clipboard.writeText(url);
-      say('Link kopyalandı. İndi onu dostuna göndərə bilərsən.');
+      say(msg('copied'));
     } catch {
       document.querySelector<HTMLInputElement>('#gift-link')?.select();
-      say('Linki seçib kopyala.');
+      say(msg('selectLink'));
     }
   }
   async function backup() {
@@ -84,9 +85,9 @@ export function Delivery({
     saveBusy(true);
     try {
       save(await offlineCopy(file));
-      say('HTML nüsxəsi hazırdır. Onu brauzerdə aça bilərsən.');
+      say(msg('saved'));
     } catch {
-      say('Ehtiyat nüsxə hazırlanmadı. Bir az sonra yenidən yoxla.');
+      say(msg('saveFailed'));
     } finally {
       saveBusy(false);
     }
@@ -101,32 +102,22 @@ export function Delivery({
         }}
       >
         <Crest />
-        <small>{album.name} üçün</small>
-        <h1>
-          {url ? 'Muzeyin hazırdır' : failure ? 'Link hazır deyil' : 'Hədiyyən saxlanır…'}
-        </h1>
+        <small>{msg('forName', album.name)}</small>
+        <h1>{url ? msg('ready') : failure ? msg('notReady') : msg('saving')}</h1>
         {url ? (
           <>
-            <p className="guide">
-              Əvvəlcə muzeyə dostunun gözü ilə bax. Hər şey ürəyincədirsə, linki kopyalayıb
-              ona göndər.
-            </p>
-            {local && (
-              <p className="hint">
-                Bu sınaq linki yalnız bu kompüterdə işləyir. Dostuna göndərmək üçün muzeyi
-                yayımlanmış saytda hazırla.
-              </p>
-            )}
+            <p className="guide">{msg('previewHint')}</p>
+            {local && <p className="hint">{msg('local')}</p>}
             <input
               id="gift-link"
-              aria-label="Muzeyin linki"
+              aria-label={msg('url')}
               readOnly
               value={url}
               onFocus={(e) => e.target.select()}
             />
-            <button>Linki kopyala</button>
+            <button>{msg('copy')}</button>
             <a className="plain" href={url} target="_blank" rel="noreferrer">
-              Hədiyyəni yeni vərəqdə aç
+              {msg('preview')}
             </a>
             {!local && navigator.share !== undefined && (
               <button
@@ -134,11 +125,11 @@ export function Delivery({
                 className="plain"
                 onClick={() =>
                   void navigator
-                    .share({ title: album.name + ' üçün xatirə muzeyi', url })
+                    .share({ title: msg('shareTitle', album.name), url })
                     .catch(() => {})
                 }
               >
-                Dostuna göndər
+                {msg('send')}
               </button>
             )}
           </>
@@ -154,14 +145,11 @@ export function Delivery({
                 retry((v) => v + 1);
               }}
             >
-              Yenidən yoxla
+              {msg('retry')}
             </button>
           </>
         ) : (
-          <p className="guide">
-            5 şəkil, {wishes.length} dilək, məktub və seçdiyin səslər bir linkdə toplanır.
-            Vərəqi açıq saxla.
-          </p>
+          <p className="guide">{msg('packing')}</p>
         )}
         <p role="status">{status}</p>
         {(url || failure) && (
@@ -172,13 +160,13 @@ export function Delivery({
               onClick={backup}
               disabled={saving || !file}
             >
-              {saving ? 'Hazırlanır…' : 'Ehtiyat nüsxəni saxla'}
+              {saving ? msg('preparing') : msg('backup')}
             </button>
             <button className="plain" type="button" onClick={edit}>
-              Diləklərə qayıt
+              {msg('edit')}
             </button>
             <button className="plain" type="button" onClick={preview}>
-              Torta bax
+              {msg('cake')}
             </button>
           </>
         )}

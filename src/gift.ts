@@ -1,3 +1,4 @@
+import { msg, language } from './i18n';
 import { album, wishes, beginVisit } from './config/wishes';
 
 const marker = '<script id="museum-data" type="application/json">';
@@ -50,11 +51,15 @@ export async function offlineCopy(data: File) {
   if (!runtime.css || !runtime.js) throw Error();
   const html = new File(
     [
-      '<!doctype html><html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Xatirə muzeyi</title>',
+      '<!doctype html><html lang="' +
+        language +
+        '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>' +
+        msg('museum') +
+        '</title>',
       '<style id="museum-style">',
       runtime.css.replace(/<\/style/gi, '<\\/style'),
       '</style></head>',
-      '<body><div id="root"><p>Hədiyyəni brauzerdə aç.</p></div>',
+      '<body><div id="root"><p>' + msg('browser') + '</p></div>',
       marker,
       payload,
       endTag,

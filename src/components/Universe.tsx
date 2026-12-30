@@ -1,3 +1,4 @@
+import { msg } from '../i18n';
 import {
   lazy,
   Suspense,
@@ -97,25 +98,25 @@ function Ending({
       </h1>
       {sealed ? (
         <div className="ending-actions">
-          {replay && <button onClick={replay}>Ən başa qayıt</button>}
+          {replay && <button onClick={replay}>{msg('begin')}</button>}
           <button disabled={!url} onClick={share}>
-            Şəkli paylaş və ya saxla
+            {msg('share')}
           </button>
           {visiting ? (
-            <button onClick={createOwn}>Öz muzeyini yarat</button>
+            <button onClick={createOwn}>{msg('create')}</button>
           ) : (
             <button
               onClick={() => {
-                if (window.confirm('Şəkillər və yazılar silinsin?')) restart();
+                if (window.confirm(msg('erasePrompt'))) restart();
               }}
             >
-              Sil və yenidən başla
+              {msg('erase')}
             </button>
           )}
         </div>
       ) : (
         <div ref={scroll} className="letter" onScroll={reveal} tabIndex={0}>
-          <small>Məktubu oxumaq üçün aşağı sürüşdür</small>
+          <small>{msg('scroll')}</small>
           {album.note.split('\n').map((line, i) => (
             <p key={i}>
               {line.split(' ').map((word, j) => (
@@ -130,7 +131,7 @@ function Ending({
               ))}
             </p>
           ))}
-          <button onClick={seal}>Məktubu möhürlə</button>
+          <button onClick={seal}>{msg('seal')}</button>
         </div>
       )}
     </section>
@@ -440,7 +441,7 @@ export function Universe({
           phase === 'wish' ||
           phase === 'write') && (
           <button className="return-gift" onClick={goBack}>
-            Hədiyyəyə qayıt
+            {msg('giftBack')}
           </button>
         )}
       <canvas ref={sky} aria-hidden="true" />
@@ -488,7 +489,7 @@ export function Universe({
                       key={i}
                       className="echo"
                       aria-pressed={selected === i}
-                      aria-label={`${i + 1}-${i === 2 ? 'cü' : 'ci'} arzunu yenidən aç`}
+                      aria-label={msg('replay', i + 1)}
                       style={{ left: wicks()[i][0] / 3.6 + '%' }}
                       onClick={() => replay(i)}
                     >
@@ -511,23 +512,21 @@ export function Universe({
           )}
           {lit.length < wishes.length ? (
             <div className="instructions">
-              Kibriti şama tərəf sürüşdür
+              {msg('drag')}
               <small>
-                {lit.some((i) => wishes[i]?.file)
-                  ? 'Səsi təkrar dinləmək üçün ox işarəsinə toxun'
-                  : 'Tortu çevirmək üçün yana sürüşdür'}
+                {lit.some((i) => wishes[i]?.file) ? msg('listenAgain') : msg('spin')}
               </small>
             </div>
           ) : (
             <button className="write-next" onClick={openLetter}>
-              Öz arzunu yaz
+              {msg('own')}
             </button>
           )}
           {wishes.map(
             (_, i) =>
               !lit.includes(i) && (
                 <button className="wick-key" key={i} onClick={() => ignite(i)}>
-                  {i + 1}-{i === 2 ? 'cü' : 'ci'} şamı yandır
+                  {msg('light', i + 1)}
                 </button>
               ),
           )}
@@ -543,7 +542,7 @@ export function Universe({
               setPhase('kindle');
             }}
           >
-            <label htmlFor="own-wish">Öz arzunu tut</label>
+            <label htmlFor="own-wish">{msg('makeWish')}</label>
             <textarea
               id="own-wish"
               ref={field}
@@ -553,15 +552,17 @@ export function Universe({
               autoComplete="off"
               value={personal}
               onChange={(e) => write(e.target.value.replace(/\s*\n+\s*/g, ' '))}
-              placeholder="Arzunu bura yaz…"
+              placeholder={msg('ownHint')}
             />
-            <small>Arzun yalnız sənə qalır. · {personal.length}/120</small>
+            <small>
+              {msg('privateWish')} · {personal.length}/120
+            </small>
             <div>
               <button type="button" onClick={() => setPhase('light')}>
-                Geri
+                {msg('back')}
               </button>
               <button disabled={!personal.trim()} type="submit">
-                Şamımı yandır
+                {msg('lightMine')}
               </button>
             </div>
           </form>
@@ -569,25 +570,23 @@ export function Universe({
       )}
       {phase === 'wish' && (
         <>
-          <h1>İndi üfür</h1>
+          <h1>{msg('blow')}</h1>
           <div className="blow" role="status">
             <span>
               {mic === 'denied'
-                ? 'Mikrofona brauzer ayarlarından icazə ver.'
+                ? msg('denied')
                 : mic === 'timeout'
-                  ? 'Üfürmə eşidilmədi. Yenidən cəhd et.'
+                  ? msg('missed')
                   : mic === 'error'
-                    ? 'Mikrofonu və təhlükəsiz bağlantını yoxla.'
+                    ? msg('checkMic')
                     : mic === 'pending'
-                      ? 'Mikrofona icazə ver'
+                      ? msg('allow')
                       : mic === 'on'
-                        ? 'Mikrofona doğru üfür'
-                        : 'Şamları söndürmək üçün mikrofonu aç'}
+                        ? msg('toward')
+                        : msg('enable')}
             </span>
             {mic !== 'pending' && mic !== 'on' && (
-              <button onClick={startMic}>
-                {mic === 'off' ? 'Mikrofonu aç' : 'Yenidən yoxla'}
-              </button>
+              <button onClick={startMic}>{mic === 'off' ? msg('mic') : msg('retry')}</button>
             )}
           </div>
         </>

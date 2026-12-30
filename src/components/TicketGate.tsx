@@ -1,3 +1,4 @@
+import { msg } from '../i18n';
 import { album } from '../config/wishes';
 import {
   useEffect,
@@ -490,7 +491,7 @@ export function TicketGate({ ready, onTear, onReveal, onEntered }: TicketGatePro
   };
 
   return (
-    <section ref={stageRef} className="ticket-stage" aria-label="Giriş bileti">
+    <section ref={stageRef} className="ticket-stage" aria-label={msg('admission')}>
       <div className="velvet veil-left" aria-hidden="true" />
       <div className="velvet veil-right" aria-hidden="true" />
       <div className="ticket-vignette" aria-hidden="true" />
@@ -517,7 +518,7 @@ export function TicketGate({ ready, onTear, onReveal, onEntered }: TicketGatePro
             ref={interactiveRef}
             className="ticket-interactive"
             role="group"
-            aria-label="Bileti cırmaq üçün deşikli xəttin kənarından içəri dart"
+            aria-label={msg('tear')}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerEnd}
@@ -528,7 +529,7 @@ export function TicketGate({ ready, onTear, onReveal, onEntered }: TicketGatePro
               <div ref={sheenBodyRef} className="ticket-sheen" aria-hidden="true" />
 
               <div className="ticket-header">
-                <p className="ticket-edition">Ad günü bileti</p>
+                <p className="ticket-edition">{msg('ticket')}</p>
                 <svg
                   className="ticket-stamp"
                   viewBox="0 0 18 18"
@@ -567,15 +568,15 @@ export function TicketGate({ ready, onTear, onReveal, onEntered }: TicketGatePro
                 </svg>
                 <h1 className="ticket-title">
                   <span style={{ fontSize: Math.min(1, 9 / (album.name.length + 4)) + 'em' }}>
-                    {album.name} üçün
+                    {msg('forName', album.name)}
                   </span>
                   <br />
-                  <em>tək nəfərlik zal</em>
+                  <em>{msg('one')}</em>
                 </h1>
               </div>
 
               <div className="ticket-meta-row">
-                <p className="ticket-meta">Müddət: Limitsiz</p>
+                <p className="ticket-meta">{msg('valid')}</p>
               </div>
             </div>
 
@@ -605,7 +606,7 @@ export function TicketGate({ ready, onTear, onReveal, onEntered }: TicketGatePro
         </div>
       </div>
       <p ref={hintRef} className="ticket-hint">
-        Xəttin bir ucundan tut, o biri uca dart
+        {msg('tearHint')}
       </p>
     </section>
   );

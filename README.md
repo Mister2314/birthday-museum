@@ -1,35 +1,57 @@
-# Xatirə muzeyi
+<p align="center"><strong>English</strong> &nbsp; · &nbsp; <a href="./README.az.md">Azərbaycan dili</a> &nbsp; · &nbsp; <a href="./README.tr.md">Türkçe</a></p>
 
-Dostunun adına bilet hazırla. Beş çərçivəyə foto və xatirə əlavə et, tortun şamları üçün 1–3 dilək yaz və məktubunu tamamla. Fon musiqisi və hər dilək üçün altı saniyəlik səs yazısı istəyə bağlıdır.
+<h1 align="center"><img src="./public/museum.svg" width="32" alt=""> Memory Museum</h1>
 
-## GitHub və Vercel
+<p align="center">Give someone a birthday museum built from five moments you shared.</p>
 
-1. Bu qovluğu GitHub-a göndər. Layihənin kökündə `api/gift.js`, `src`, `package.json`, `package-lock.json` və `vite.config.ts` qalmalıdır. Gizli açarları və `node_modules` qovluğunu göndərmə.
-2. Vercel-də repozitoriyanı Vite layihəsi kimi import et. Node.js 22.12+ istifadə et. Build əmri `npm run build`, nəticə qovluğu `dist` olur.
-3. Layihənin Storage bölməsində **Create Database → Blob** seç. **Public** yaddaş yarat və layihəyə qoş. Qoşularkən **Add a read-write token env var to this connection** seçimini aktiv et. Production üçün `BLOB_READ_WRITE_TOKEN` yaradıldığını yoxla. Bu dəyişən yalnız server üçündür. Adının əvvəlinə `VITE_` yazma.
-4. Production deployment üçün **Redeploy** et. Hədiyyələri sabit, hamıya açıq HTTPS domenində hazırla. Preview ünvanı dəyişə və giriş tələb edə bilər.
-5. “Hədiyyəni hazırla” düyməsinə bas. “Hədiyyəni yeni vərəqdə aç” ilə yoxla, sonra “Linki kopyala” seç. Linki bütöv göndər. Gizli brauzer pəncərəsində və başqa telefonda açaraq şəkilləri, səsi və məktubu yoxla.
+<p align="center">
+  <a href="https://birthday-museum-six.vercel.app/?lang=en"><strong>Make a gift ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/Mister2314/birthday-museum/issues/new">Report a bug</a>
+</p>
 
-## Saxlama və məxfilik
+<p align="center">
+  <img src="./docs/ticket.jpg" width="32%" alt="A birthday ticket for Deniz">
+  <img src="./docs/museum.jpg" width="32%" alt="Exploring the gallery">
+  <img src="./docs/cake.jpg" width="32%" alt="A strawberry cake with a bear">
+</p>
 
-Brauzer bütün məlumatları bir paketə yığır, AES-GCM ilə şifrələyir və birbaşa Blob-a göndərir. Server funksiyası yalnız ölçünü qəbul edib təsadüfi fayl yolu üçün beş dəqiqəlik yükləmə icazəsi verir. Hədiyyənin özünün bitmə tarixi yoxdur. Açar linkin #gift= hissəsindədir. Linki əldə edən hər kəs muzeyi oxuya bilər. Linki itirsən, yaddaşdakı fayldan açarı bərpa etmək olmur.
+## How it works
 
-Hər yeni versiyanın ayrı linki var. Yerli sıfırlama köhnə linkləri silmir. Sayt sahibi lazım olsa linkdəki birinci və ikinci nöqtənin arasındakı identifikatora uyğun `gifts/<id>.bin` faylını Blob-dan silə bilər. Domeni, yaddaşı və köhnə formatı dəstəkləyən kodu saxla. “Ehtiyat nüsxəni saxla” şifrələnməmiş şəxsi fayl yaradır. Onu təhlükəsiz yerdə saxla.
+1. **Name the museum.** Enter your friend’s name and pick an optional song. The music starts when they tear their ticket.
+2. **Fill the gallery.** Walk up to each of the five frames, add a photo and write a few words about that day. Your friend will wipe the dust away to reveal each memory.
+3. **Light up the cake.** Write one to three wishes. Each gets a candle and an optional six-second voice message. Your friend lights the candles, makes a wish of their own and blows into the microphone. A star with their name appears before your letter opens.
+4. **Send the gift.** Choose **Create gift**, preview it in a new tab and copy the full link.
 
-Musiqi üçün 12 MiB, kodlaşdırılmış paket üçün 32 MiB həddi var. Məktuba ayrıca simvol limiti qoyulmur. Telefonlarda uyğunluq üçün MP3 seç. Mikrofon HTTPS və ya localhost tələb edir.
+Use **W A S D** on a keyboard or drag the on-screen joystick on a phone. The microphone is needed to blow out the candles. Recording a voice message is optional.
 
-Vercel Hobby kvotaları bitəndə linklər müvəqqəti açılmaya bilər. İstifadəni izlə. Funksiya hər instansiyada IP başına 10 dəqiqədə 8 sorğu qəbul edir. Bu, bütün instansiyalar üçün ümumi hədd deyil. Açıq saytda sui-istifadə riskini azaltmaq üçün Vercel Firewall-da POST /api/gift sorğularını məhdudlaşdır.
+> Anyone with the full link can open the museum. Share it privately. You can also save an offline HTML copy. Switching languages changes the interface and leaves your words and recordings intact.
 
-[Vercel Blob quraşdırılması](https://vercel.com/docs/vercel-blob/client-upload) · [Kvotalar](https://vercel.com/docs/vercel-blob/usage-and-pricing)
+## Run locally
 
-## Lokal sınaq
+Use Node.js 22.12+ and npm.
 
 ```sh
+git clone https://github.com/Mister2314/birthday-museum.git
+cd birthday-museum
 npm ci
 npm run dev
 ```
 
-localhost və 127.0.0.1 ünvanlarında Vite eyni axını yerli yaddaşla sınaqdan keçirir. Fayllar `node_modules/.cache/museum-gifts` altında qalır. Təmiz quraşdırma onları silə bilər. Bu linklər yalnız həmin kompüterdə server işləyəndə açılır. Dostuna göndərmək üçün hədiyyəni yayımlanmış saytda yarat.
+Open the address Vite prints. Local gift links work on that computer while the server is running. Use the live site for gifts you want to send.
+
+## Contribute
+
+Fork the repository, create a branch and use the table below to find where to start.
+
+| Change | Files |
+| --- | --- |
+| Interface translations | [`messages.ts`](./src/messages.ts) · [`i18n.ts`](./src/i18n.ts) |
+| Ticket and gallery | [`TicketGate.tsx`](./src/components/TicketGate.tsx) · [`MuseumScene.ts`](./src/scene/MuseumScene.ts) |
+| Cake and star sequence | [`shortcake.ts`](./src/scene/shortcake.ts) · [`Ascent.tsx`](./src/components/Ascent.tsx) |
+| Saving and sharing | [`gift.ts`](./src/gift.ts) · [`link.ts`](./src/link.ts) · [`gift.js`](./api/gift.js) |
+
+Check your changes in all three languages on a narrow screen. Run the checks below, then open a pull request with a short description and a screenshot for visual changes. Use sample photos and leave private gift links out of issues and pull requests.
 
 ```sh
 npx tsc -b --noEmit
@@ -37,4 +59,3 @@ npx tsc --noEmit
 npx oxlint src api
 npm run build
 ```
-

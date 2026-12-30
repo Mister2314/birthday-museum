@@ -1,3 +1,4 @@
+import { msg } from '../i18n';
 import * as THREE from 'three';
 import {
   BENCH_CONFIG,
@@ -204,7 +205,7 @@ export class MuseumScene {
     let goalX: number = DOOR_SLOT.x,
       goalZ: number = DOOR_SLOT.z,
       nearest = Infinity;
-    let label = 'Açıq qapıya yaxınlaş';
+    let label = msg('door');
     for (const item of EXHIBITS) {
       if (this.cleaned.has(item.id)) continue;
       const distance = Math.hypot(item.position.x - x, item.position.z - z);
@@ -212,13 +213,13 @@ export class MuseumScene {
       nearest = distance;
       goalX = item.position.x;
       goalZ = item.position.z;
-      label = item.title + ' · Çərçivəyə yaxınlaş';
+      label = item.title + ' · ' + msg('frame');
     }
     const sign = Math.sign(goalZ - BENCH_CONFIG.z);
     if (sign * (z - BENCH_CONFIG.z) < -0.58 && Math.abs(x) < 1.55 && Math.abs(goalX) < 3.5) {
       goalX = (x < -0.1 || (x < 0.1 && goalX < 0) ? -1 : 1) * 1.84;
       goalZ = BENCH_CONFIG.z - sign * 0.91;
-      label = 'Skamyanın yanından keç';
+      label = msg('bench');
     }
     if (this.instruction.textContent !== label) this.instruction.textContent = label;
     this.compass.style.transform = 'rotate(' + Math.atan2(goalX - x, z - goalZ) + 'rad)';
@@ -433,7 +434,7 @@ export class MuseumScene {
       renderer.render(scene, camera);
     } catch {
       this.loadCompleted = false;
-      this.options.onLoadError?.('Zalı göstərmək mümkün olmadı.');
+      this.options.onLoadError?.(msg('noHall'));
       return;
     }
 

@@ -1,3 +1,4 @@
+import { msg } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { lowerMusic } from '../audio/music';
 
@@ -82,8 +83,7 @@ export function Voice({
       const voice = await voiceFile(blob);
       if (id === generation.current) change(voice);
     } catch {
-      if (id === generation.current)
-        report('Səs oxunmadı. Yenidən yaz və ya yalnız mətnlə davam et.');
+      if (id === generation.current) report(msg('badAudio'));
     } finally {
       if (id === generation.current) idle();
     }
@@ -136,7 +136,7 @@ export function Voice({
         if (id === generation.current) {
           generation.current++;
           idle();
-          report('Səs yazısı yarımçıq qaldı. Yenidən yoxla.');
+          report(msg('interrupted'));
         }
       };
       recorder.start();
@@ -155,7 +155,7 @@ export function Voice({
       close();
       if (id !== generation.current) return;
       idle();
-      report('Mikrofon açılmadı. İcazəni yoxla, səs faylı seç və ya mətnlə davam et.');
+      report(msg('noMic'));
     }
   }
   return (
@@ -183,23 +183,23 @@ export function Voice({
           }}
         >
           {mode === 'asking'
-            ? 'İcazə gözlənilir · Ləğv et'
+            ? msg('permission')
             : mode === 'processing'
-              ? 'Səs hazırlanır…'
-              : 'Yazını bitir · ' + left + ' san'}
+              ? msg('audioBusy')
+              : msg('stop', left)}
         </button>
       ) : (
         <>
           <button type="button" className="record plain" onClick={record}>
-            {file ? 'Yenidən yaz' : 'Diləyini səslə yaz · 6 san'}
+            {file ? msg('again') : msg('record')}
           </button>
           {file ? (
             <button className="plain" type="button" onClick={() => change()}>
-              Səsi sil
+              {msg('deleteAudio')}
             </button>
           ) : (
             <label className="file-row">
-              Səs faylı seç
+              {msg('pickAudio')}
               <input
                 type="file"
                 accept="audio/*"
@@ -213,10 +213,7 @@ export function Voice({
           )}
         </>
       )}
-      <p className="hint">
-        Səsini yazsan, dostun şamı yandıranda diləyi sənin səsinlə də eşidəcək. Yazının ilk 6
-        saniyəsi saxlanır.
-      </p>
+      <p className="hint">{msg('recordHint')}</p>
       {error && <p role="alert">{error}</p>}
     </section>
   );

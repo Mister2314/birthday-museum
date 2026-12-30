@@ -1,3 +1,4 @@
+import { msg } from '../i18n';
 import { visiting } from '../config/wishes';
 import { useRef, type PointerEvent as ReactPointerEvent } from 'react';
 
@@ -123,7 +124,7 @@ export function MuseumHUD({ touch, onReset, onBackToTicket, onMoveInput }: Museu
     <>
       <div className="museum-hud-top">
         <button type="button" className="museum-hud-btn" onClick={onBackToTicket}>
-          Biletə qayıt
+          {msg('returnTicket')}
         </button>
         <button type="button" className="museum-hud-btn reset-show" onClick={onReset}>
           <svg
@@ -137,7 +138,7 @@ export function MuseumHUD({ touch, onReset, onBackToTicket, onMoveInput }: Museu
           >
             <path d="M3 9a7 7 0 1 1 1 5M3 3v6h6" />
           </svg>
-          {visiting ? 'Öz muzeyim' : 'Sıfırla'}
+          {visiting ? msg('myMuseum') : msg('reset')}
         </button>
       </div>
 
@@ -147,7 +148,7 @@ export function MuseumHUD({ touch, onReset, onBackToTicket, onMoveInput }: Museu
             ref={baseRef}
             className="museum-joystick-base"
             role="application"
-            aria-label="Hərəkət idarəedicisi"
+            aria-label={msg('joystick')}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerEnd}

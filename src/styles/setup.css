@@ -394,3 +394,45 @@
     font-size: 13px;
   }
 }
+
+.setup form:has(.languages) {
+  position: relative;
+  padding-top: 46px;
+}
+.languages {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.setup .languages button.plain {
+  margin: 0;
+  padding: 0;
+  min-width: 44px;
+  min-height: 40px;
+  font: 600 13px/1 var(--font-sans);
+  letter-spacing: 0.08em;
+  color: #d7bba4;
+  text-decoration: none;
+}
+.setup .languages button[aria-pressed='true'] {
+  color: #ffe49b;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 7px;
+}
+.setup form:has(.languages) .crest {
+  width: min(148px, 18svh);
+}
+@media (max-height: 700px) {
+  .setup form:has(.languages) .crest {
+    width: 88px;
+  }
+}
+:lang(tr) .ticket-title em,
+:lang(en) .ticket-title em {
+  font-size: 0.78em;
+}
