@@ -1,3 +1,5 @@
+import { AudioUpload } from './AudioUpload';
+import { isMp3, maxVoice } from '../audio/mp3';
 import { msg } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { lowerMusic } from '../audio/music';
@@ -7,7 +9,7 @@ const seconds = 6;
 
 // Decode once and keep a six-second mono WAV for playback on a different browser.
 async function voiceFile(blob: Blob) {
-  if (!blob.size || blob.size > 10 * 1024 * 1024) throw Error();
+  if (!blob.size || blob.size > maxVoice) throw Error();
   const ctx = new OfflineAudioContext(1, rate * seconds, rate);
   const audio = await ctx.decodeAudioData(await blob.arrayBuffer());
   const length = Math.min(seconds * rate, audio.length);
@@ -74,12 +76,21 @@ export function Voice({
     lock(false);
     release.current();
   }
-  async function finish(blob: Blob, id: number) {
+  async function finish(blob: Blob, id: number, fromUpload = false) {
     if (id !== generation.current) return;
     lock(true);
     set('processing');
     report('');
     try {
+      if (
+        fromUpload &&
+        blob instanceof File &&
+        (blob.size > maxVoice || !(await isMp3(blob)))
+      ) {
+        if (id === generation.current)
+          report(msg(blob.size > maxVoice ? 'voiceLimit' : 'invalidMp3'));
+        return;
+      }
       const voice = await voiceFile(blob);
       if (id === generation.current) change(voice);
     } catch {
@@ -174,7 +185,8 @@ export function Voice({
       )}
       {busy ? (
         <button
-          className="plain"
+          className="plain sound-action"
+          data-mode={mode}
           type="button"
           disabled={mode === 'processing'}
           onClick={() => {
@@ -182,6 +194,9 @@ export function Voice({
             if (mode === 'asking') idle();
           }}
         >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" />
+          </svg>
           {mode === 'asking'
             ? msg('permission')
             : mode === 'processing'
@@ -190,7 +205,11 @@ export function Voice({
         </button>
       ) : (
         <>
-          <button type="button" className="record plain" onClick={record}>
+          <button type="button" className="sound-action record plain" onClick={record}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="7" y="2" width="7" height="13" rx="3.5" />
+              <path d="M3 11a7.5 7.5 0 0 0 15 0m-7.5 7.5V22M7 22h7M19 3v6m-3-3h6" />
+            </svg>
             {file ? msg('again') : msg('record')}
           </button>
           {file ? (
@@ -198,18 +217,7 @@ export function Voice({
               {msg('deleteAudio')}
             </button>
           ) : (
-            <label className="file-row">
-              {msg('pickAudio')}
-              <input
-                type="file"
-                accept="audio/*"
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  e.target.value = '';
-                  if (f) void finish(f, ++generation.current);
-                }}
-              />
-            </label>
+            <AudioUpload onFile={(f) => void finish(f, ++generation.current, true)} />
           )}
         </>
       )}

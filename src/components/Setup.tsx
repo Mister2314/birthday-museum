@@ -1,3 +1,5 @@
+import { AudioUpload } from './AudioUpload';
+import { isMp3 } from '../audio/mp3';
 import { Languages } from './Languages';
 import { msg } from '../i18n';
 import { Voice } from './Voice';
@@ -29,7 +31,8 @@ export function Crest() {
 }
 
 export function Welcome({ start }: { start: (file?: File) => void }) {
-  const [error, report] = useState('');
+  const [error, report] = useState<'' | 'musicLimit' | 'invalidMp3'>('');
+  const [checking, setChecking] = useState(false);
   const [name, setName] = useState(album.name);
   const [song, setSong] = useState<File>();
   return (
@@ -37,7 +40,7 @@ export function Welcome({ start }: { start: (file?: File) => void }) {
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          if (!name.trim()) return;
+          if (checking || !name.trim()) return;
           if (album.name !== name.trim()) resetAlbum();
           album.name = name.trim();
           persist();
@@ -60,35 +63,49 @@ export function Welcome({ start }: { start: (file?: File) => void }) {
           maxLength={18}
           onChange={(e) => setName(e.target.value)}
         />
-        <label className="file-row">
-          {song?.name || msg('music')}
-          <input
-            type="file"
-            accept="audio/*"
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-              if (file && (file.size > maxMusic || !file.type.startsWith('audio/'))) {
-                report(msg('musicLimit'));
-                setSong(undefined);
-                e.target.value = '';
-                return;
-              }
+        <AudioUpload
+          music
+          selected={song?.name}
+          disabled={checking}
+          onFile={async (file) => {
+            report('');
+            if (file.size > maxMusic) {
+              report('musicLimit');
+              return;
+            }
+            setChecking(true);
+            if (await isMp3(file)) setSong(file);
+            else report('invalidMp3');
+            setChecking(false);
+          }}
+        />
+        {song && (
+          <button
+            className="plain remove-song"
+            type="button"
+            disabled={checking}
+            onClick={() => {
+              setSong(undefined);
               report('');
-              setSong(file);
             }}
-          />
-        </label>
+          >
+            {msg('removeSong')}
+          </button>
+        )}
+        {error && <p role="alert">{msg(error)}</p>}
         <p className="hint">{msg('musicHint')}</p>
-        <button disabled={!name.trim()}>
+        <button disabled={checking || !name.trim()}>
           {album.name && name.trim() === album.name ? msg('next') : msg('makeTicket')}
         </button>
         {album.name && (
           <button
             type="button"
             className="plain"
+            disabled={checking}
             onClick={() => {
               if (!window.confirm(msg('erasePrompt'))) return;
               resetAlbum();
+              report('');
               setName('');
               setSong(undefined);
             }}
@@ -96,7 +113,6 @@ export function Welcome({ start }: { start: (file?: File) => void }) {
             {msg('clear')}
           </button>
         )}
-        {error && <p role="alert">{error}</p>}
         <p className="privacy">{msg('linkHint')}</p>
       </form>
     </main>

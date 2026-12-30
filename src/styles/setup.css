@@ -267,15 +267,7 @@
   margin: 0;
   padding: 12px 0;
 }
-.setup .record::before {
-  content: '';
-  display: inline-block;
-  background: #fd977d;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  margin-right: 8px;
-}
+
 .setup details {
   font-size: 14px;
   color: #edcb9a;
@@ -380,9 +372,7 @@
 .setup form:has(#guest) .crest {
   width: min(165px, 21svh);
 }
-.setup form:has(#guest) .file-row:first-of-type {
-  margin-bottom: 0;
-}
+
 .setup form:has(#guest) .guide {
   margin-bottom: 4px;
 }
@@ -518,5 +508,84 @@
     padding-inline: 12px;
     gap: 6px;
     font-size: 18px;
+  }
+}
+
+.setup .sound-action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 15px;
+  width: 100%;
+  min-height: 56px;
+  margin: 16px auto 10px;
+  padding: 12px 18px;
+  border: 1px solid #e0b36cad;
+  border-radius: 10px;
+  background: #f9c5780b;
+  text-decoration: none;
+  white-space: normal;
+  text-align: left;
+  font: 500 16px/1.32 var(--font-sans);
+  color: #ffdfa5;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease;
+}
+.setup .sound-action:is(:hover, :focus-within, :active) {
+  background: #f9c57819;
+  border-color: #f1c982;
+}
+.sound-action svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sound-action > span {
+  min-width: 0;
+}
+.sound-action strong {
+  font-weight: 500;
+}
+.sound-action span span {
+  display: block;
+  color: #ddc2b6;
+  font-size: 13px;
+  margin-top: 3px;
+}
+.sound-action .song-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #fff3d5;
+}
+.setup .voice {
+  gap: 10px;
+}
+.setup .voice .sound-action {
+  margin: 0;
+  padding: 11px 16px;
+}
+.voice .record svg,
+.voice [data-mode='recording'] svg {
+  color: #ffac9d;
+}
+.setup .voice [data-mode='recording'] {
+  border-color: #ffac9d;
+  background: #c355531a;
+}
+.setup button.remove-song {
+  padding: 0 8px 10px;
+}
+@media (max-width: 365px) {
+  .setup .sound-action {
+    font-size: 15px;
+    gap: 10px;
+    padding-inline: 12px;
   }
 }
