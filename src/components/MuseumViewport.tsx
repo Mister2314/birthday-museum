@@ -739,7 +739,7 @@ export function MuseumViewport({
                 <span className="goal">{visiting ? msg('find') : msg('fill')}</span>
               )}
               <strong ref={guideRef} />
-              <span>{touch ? msg('touch') : msg('keys')}</span>
+              {cleanedCount === 0 && <span>{touch ? msg('touch') : msg('keys')}</span>}
             </div>
           </div>
         </>

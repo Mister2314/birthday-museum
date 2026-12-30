@@ -106,8 +106,7 @@ export function Delivery({
         <h1>{url ? msg('ready') : failure ? msg('notReady') : msg('saving')}</h1>
         {url ? (
           <>
-            <p className="guide">{msg('previewHint')}</p>
-            {local && <p className="hint">{msg('local')}</p>}
+            <p className="guide">{msg(local ? 'local' : 'previewHint')}</p>
             <input
               id="gift-link"
               aria-label={msg('url')}
@@ -153,7 +152,8 @@ export function Delivery({
         )}
         <p role="status">{status}</p>
         {(url || failure) && (
-          <>
+          <details className="help" key={url || 'error'} open={!url}>
+            <summary>{msg('more')}</summary>
             <button
               type="button"
               className="plain"
@@ -168,7 +168,7 @@ export function Delivery({
             <button className="plain" type="button" onClick={preview}>
               {msg('cake')}
             </button>
-          </>
+          </details>
         )}
       </form>
     </main>

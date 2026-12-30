@@ -38,6 +38,7 @@ export function Welcome({ start }: { start: (file?: File) => void }) {
   return (
     <main className="setup">
       <form
+        className="welcome"
         onSubmit={(event) => {
           event.preventDefault();
           if (checking || !name.trim()) return;
@@ -49,13 +50,16 @@ export function Welcome({ start }: { start: (file?: File) => void }) {
       >
         <Languages />
         <Crest />
-        <small>{msg('museum')}</small>
+
         <h1>
           <label htmlFor="guest">{msg('whose')}</label>
         </h1>
-        <p className="guide">{msg('intro')}</p>
+        <p className="guide" id="intro">
+          {msg('intro')}
+        </p>
         <input
           id="guest"
+          aria-describedby="intro"
           autoComplete="off"
           value={name}
           placeholder={msg('name')}
@@ -93,7 +97,7 @@ export function Welcome({ start }: { start: (file?: File) => void }) {
           </button>
         )}
         {error && <p role="alert">{msg(error)}</p>}
-        <p className="hint">{msg('musicHint')}</p>
+        {song && <p className="hint">{msg('musicHint')}</p>}
         <button disabled={checking || !name.trim()}>
           {album.name && name.trim() === album.name ? msg('next') : msg('makeTicket')}
         </button>
@@ -113,7 +117,14 @@ export function Welcome({ start }: { start: (file?: File) => void }) {
             {msg('clear')}
           </button>
         )}
-        <p className="privacy">{msg('linkHint')}</p>
+        <details className="help">
+          <summary>{msg('how')}</summary>
+          <ol>
+            <li>{msg('howPhotos')}</li>
+            <li>{msg('howWishes')}</li>
+            <li>{msg('linkHint')}</li>
+          </ol>
+        </details>
       </form>
     </main>
   );
@@ -152,7 +163,6 @@ export function Letters({ done }: { done: () => void }) {
         </small>
         {step < 0 ? (
           <>
-            <Crest />
             <h1>{msg('count')}</h1>
             <p className="guide">{msg('countHint')}</p>
             <div className="count" role="group" aria-label={msg('countLabel')}>

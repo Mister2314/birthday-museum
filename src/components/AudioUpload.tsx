@@ -27,6 +27,7 @@ export function AudioUpload({
           </span>
         )}
         <span>
+          {music && !selected && msg('optional') + ' · '}
           {msg('onlyMp3')} · {(music ? maxMusic : maxVoice) / 1024 / 1024} MB
         </span>
       </span>

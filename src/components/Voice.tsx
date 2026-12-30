@@ -171,6 +171,7 @@ export function Voice({
   }
   return (
     <section className="voice">
+      {!file && !busy && <p className="voice-caption">{msg('voiceOption')}</p>}
       {file && !busy && (
         <audio
           controls
@@ -221,7 +222,7 @@ export function Voice({
           )}
         </>
       )}
-      <p className="hint">{msg('recordHint')}</p>
+      {file && !busy && <p className="hint">{msg('recordHint')}</p>}
       {error && <p role="alert">{error}</p>}
     </section>
   );
