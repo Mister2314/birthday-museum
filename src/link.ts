@@ -1,3 +1,4 @@
+import pages from './pages.json';
 import { language } from './i18n';
 import { unpack } from './gift';
 
@@ -51,7 +52,7 @@ async function store(data: ArrayBuffer) {
   // Only the ciphertext goes to storage. The fragment stays in the browser.
   return (
     location.origin +
-    location.pathname +
+    (local ? location.pathname : pages[language].path) +
     '?lang=' +
     language +
     '#gift=' +

@@ -5,7 +5,7 @@
 <p align="center">Beş fotoğraf, sesli dilekler, sanal pasta ve bir mektupla kişiye özel 3D doğum günü sitesi hazırla. Tek bağlantıyla paylaş.</p>
 
 <p align="center">
-  <a href="https://birthday-museum-six.vercel.app/?lang=tr"><strong>Hediye hazırla ↗</strong></a>
+  <a href="https://birthday-museum-six.vercel.app/tr.html"><strong>Hediye hazırla ↗</strong></a>
   &nbsp; · &nbsp;
   <a href="https://github.com/Mister2314/birthday-museum/issues/new">Hata bildir</a>
 </p>

@@ -5,7 +5,7 @@
 <p align="center">Beş şəkil, səsli diləklər, virtual tort və məktubla 3D ad günü hədiyyəsi hazırla. Bir linklə paylaş.</p>
 
 <p align="center">
-  <a href="https://birthday-museum-six.vercel.app/?lang=az"><strong>Hədiyyə hazırla ↗</strong></a>
+  <a href="https://birthday-museum-six.vercel.app/"><strong>Hədiyyə hazırla ↗</strong></a>
   &nbsp; · &nbsp;
   <a href="https://github.com/Mister2314/birthday-museum/issues/new">Xəta bildir</a>
 </p>

@@ -5,7 +5,7 @@
 <p align="center">Create an interactive 3D birthday website with five photos, voice wishes, a virtual cake and a letter. Share it with one link.</p>
 
 <p align="center">
-  <a href="https://birthday-museum-six.vercel.app/?lang=en"><strong>Make a gift ↗</strong></a>
+  <a href="https://birthday-museum-six.vercel.app/en.html"><strong>Make a gift ↗</strong></a>
   &nbsp; · &nbsp;
   <a href="https://github.com/Mister2314/birthday-museum/issues/new">Report a bug</a>
 </p>
