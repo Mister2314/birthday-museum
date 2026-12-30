@@ -16,7 +16,15 @@ import '../styles/universe.css';
 import { shortcake, wicks } from '../scene/shortcake';
 const Ascent = lazy(() => import('./Ascent').catch(() => ({ default: () => <></> })));
 
-function Ending({ sealed, seal }: { sealed: boolean; seal: () => void }) {
+function Ending({
+  sealed,
+  seal,
+  replay,
+}: {
+  sealed: boolean;
+  seal: () => void;
+  replay?: () => void;
+}) {
   const [file, setFile] = useState<File>();
   const [url, setUrl] = useState('');
   const scroll = useRef<HTMLDivElement>(null);
@@ -88,7 +96,8 @@ function Ending({ sealed, seal }: { sealed: boolean; seal: () => void }) {
         ))}
       </h1>
       {sealed ? (
-        <>
+        <div className="ending-actions">
+          {replay && <button onClick={replay}>Ən başa qayıt</button>}
           <button disabled={!url} onClick={share}>
             Şəkli paylaş və ya saxla
           </button>
@@ -103,7 +112,7 @@ function Ending({ sealed, seal }: { sealed: boolean; seal: () => void }) {
               Sil və yenidən başla
             </button>
           )}
-        </>
+        </div>
       ) : (
         <div ref={scroll} className="letter" onScroll={reveal} tabIndex={0}>
           <small>Məktubu oxumaq üçün aşağı sürüşdür</small>
@@ -128,7 +137,13 @@ function Ending({ sealed, seal }: { sealed: boolean; seal: () => void }) {
   );
 }
 
-export function Universe({ goBack }: { goBack?: () => void }) {
+export function Universe({
+  goBack,
+  replay: replayGift,
+}: {
+  goBack?: () => void;
+  replay?: () => void;
+}) {
   const sky = useRef<HTMLCanvasElement>(null);
   const cake = useRef<HTMLCanvasElement>(null);
   const model = useRef<ReturnType<typeof shortcake> | null>(null);
@@ -578,7 +593,11 @@ export function Universe({ goBack }: { goBack?: () => void }) {
         </>
       )}
       {(phase === 'note' || phase === 'sealed') && (
-        <Ending sealed={phase === 'sealed'} seal={() => setPhase('sealed')} />
+        <Ending
+          replay={replayGift}
+          sealed={phase === 'sealed'}
+          seal={() => setPhase('sealed')}
+        />
       )}
     </main>
   );

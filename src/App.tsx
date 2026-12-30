@@ -1,5 +1,5 @@
 import { Delivery, Invitation } from './components/Delivery';
-import { visiting } from './config/wishes';
+import { album, visiting } from './config/wishes';
 import { Welcome, Letters } from './components/Setup';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { startMusic } from './audio/music';
@@ -45,6 +45,16 @@ export default function App({ gift }: { gift?: { music?: File } }) {
     return () => clearTimeout(timer);
   }, [guest]);
 
+  function replayGift() {
+    stopMusicRef.current?.();
+    stopMusicRef.current = null;
+    for (const photo of Object.values(album.photos)) photo.clean = false;
+    setGuest(false);
+    setWaiting(true);
+    back();
+    invite(true);
+  }
+
   if (invited)
     return (
       <Invitation
@@ -69,7 +79,10 @@ export default function App({ gift }: { gift?: { music?: File } }) {
       <>
         <div className="portal-arrival" />
         {visiting || preview ? (
-          <Universe goBack={visiting ? undefined : () => show(false)} />
+          <Universe
+            goBack={visiting ? undefined : () => show(false)}
+            replay={visiting ? replayGift : undefined}
+          />
         ) : written ? (
           <Delivery music={music} edit={() => setWritten(false)} preview={() => show(true)} />
         ) : (
