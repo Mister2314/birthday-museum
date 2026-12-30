@@ -2,7 +2,7 @@
 
 <h1 align="center"><img src="./public/museum.svg" width="32" alt=""> Anı Müzesi</h1>
 
-<p align="center">Birlikte yaşadığınız beş anıdan arkadaşına özel bir doğum günü müzesi hazırla.</p>
+<p align="center">Beş fotoğraf, sesli dilekler, sanal pasta ve bir mektupla kişiye özel 3D doğum günü sitesi hazırla. Tek bağlantıyla paylaş.</p>
 
 <p align="center">
   <a href="https://birthday-museum-six.vercel.app/?lang=tr"><strong>Hediye hazırla ↗</strong></a>

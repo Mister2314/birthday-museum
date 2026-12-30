@@ -2,7 +2,7 @@
 
 <h1 align="center"><img src="./public/museum.svg" width="32" alt=""> Memory Museum</h1>
 
-<p align="center">Give someone a birthday museum built from five moments you shared.</p>
+<p align="center">Create an interactive 3D birthday website with five photos, voice wishes, a virtual cake and a letter. Share it with one link.</p>
 
 <p align="center">
   <a href="https://birthday-museum-six.vercel.app/?lang=en"><strong>Make a gift ↗</strong></a>

@@ -2,7 +2,7 @@
 
 <h1 align="center"><img src="./public/museum.svg" width="32" alt=""> Xatirə muzeyi</h1>
 
-<p align="center">Birlikdə yaşadığınız beş anı dostunun adına bir ad günü muzeyinə çevir.</p>
+<p align="center">Beş şəkil, səsli diləklər, virtual tort və məktubla 3D ad günü hədiyyəsi hazırla. Bir linklə paylaş.</p>
 
 <p align="center">
   <a href="https://birthday-museum-six.vercel.app/?lang=az"><strong>Hədiyyə hazırla ↗</strong></a>

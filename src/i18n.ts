@@ -1,3 +1,4 @@
+import pages from './pages.json';
 import { useSyncExternalStore } from 'react';
 import { messages } from './messages';
 
@@ -9,6 +10,8 @@ const isLang = (code: unknown): code is Language =>
 function initial(): Language {
   const fromLink = new URLSearchParams(location.search).get('lang');
   if (isLang(fromLink)) return fromLink;
+  const page = location.pathname.slice(1).replace(/\.html$/, '');
+  if (isLang(page)) return page;
   if (document.getElementById('museum-data') && isLang(document.documentElement.lang))
     return document.documentElement.lang;
   try {
@@ -29,7 +32,7 @@ export function msg(key: Key, value?: number | string) {
 }
 function sync() {
   document.documentElement.lang = language;
-  document.title = msg('museum');
+  document.title = pages[language].title;
 }
 sync();
 const listeners = new Set<() => void>();
@@ -52,6 +55,7 @@ export function select(code: Language) {
   }
   if (location.protocol.startsWith('http')) {
     const url = new URL(location.href);
+    url.pathname = '/';
     url.searchParams.set('lang', code);
     history.replaceState(history.state, '', url);
   }

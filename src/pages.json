@@ -1,0 +1,26 @@
+{
+  "az": {
+    "name": "Xatirə muzeyi",
+    "title": "Ad günü üçün onlayn hədiyyə yarat | Xatirə muzeyi",
+    "description": "5 şəkil, səsli diləklər və məktubla 3D ad günü muzeyi yarat. Dostun şəkilləri kəşf etsin, tortun şamlarını üfürsün və məktubunu oxusun. Bir linklə paylaş.",
+    "intro": "Şəkillərinizdən və səsli diləklərindən dostuna ad günü muzeyi yarat.",
+    "locale": "az_AZ",
+    "path": "/"
+  },
+  "en": {
+    "name": "Memory Museum",
+    "title": "Create a Personalized 3D Birthday Gift | Memory Museum",
+    "description": "Turn five photos, voice messages and a letter into an interactive birthday website. Send one link to a 3D museum with a virtual cake and candles to blow out.",
+    "intro": "Turn your photos and voice wishes into a birthday museum for a friend.",
+    "locale": "en_US",
+    "path": "/en.html"
+  },
+  "tr": {
+    "name": "Anı Müzesi",
+    "title": "Kişiye Özel 3D Doğum Günü Hediyesi Hazırla | Anı Müzesi",
+    "description": "Beş fotoğraf, sesli dilekler ve bir mektupla arkadaşına özel bir doğum günü sitesi hazırla. Sanal pastalı 3D anı müzesini tek bağlantıyla paylaş.",
+    "intro": "Fotoğrafların ve sesli dileklerinle arkadaşına bir doğum günü müzesi hazırla.",
+    "locale": "tr_TR",
+    "path": "/tr.html"
+  }
+}

@@ -1,5 +1,6 @@
+import pages from '../pages.json';
 import { useRef } from 'react';
-import { languages, msg, select, type Language } from '../i18n';
+import { language, languages, msg, select, type Language } from '../i18n';
 import { Crest } from './Setup';
 
 export function LanguageEntrance({ enter }: { enter: () => Promise<void> }) {
@@ -17,6 +18,7 @@ export function LanguageEntrance({ enter }: { enter: () => Promise<void> }) {
       <section aria-labelledby="entrance-title">
         <Crest />
         <h1 id="entrance-title">{msg('museum')}</h1>
+        <p className="intro">{pages[language].intro}</p>
         <p id="choose-language">{msg('chooseLanguage')}</p>
         <div role="group" aria-labelledby="choose-language">
           {(Object.keys(languages) as Language[]).map((code) => (
